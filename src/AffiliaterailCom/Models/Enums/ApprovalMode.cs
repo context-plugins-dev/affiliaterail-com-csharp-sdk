@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<ApprovalMode>))]
-public sealed record ApprovalMode : OpenStringEnum<ApprovalMode>
+public sealed class ApprovalMode : OpenStringEnum<ApprovalMode>
 {
     private ApprovalMode(string value) : base(value)
     {

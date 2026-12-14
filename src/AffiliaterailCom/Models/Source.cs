@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Models.Enums;
@@ -7,7 +8,11 @@ namespace AffiliaterailCom.Models;
 public record Source
 {
     [JsonPropertyName("kind")]
-    public required Kind3 Kind { get; init; }
+    public required KindSource Kind
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("list_id")]
     public required string? ListId { get; init; }

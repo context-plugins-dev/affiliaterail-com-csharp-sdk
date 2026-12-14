@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -11,11 +12,19 @@ public record TagCreate
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("name")]
     [MinLength(1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("color")]

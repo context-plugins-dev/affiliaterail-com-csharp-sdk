@@ -12,25 +12,45 @@ public record FinderNotification
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fnt_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_notification";
 
     [JsonPropertyName("kind")]
-    public required string Kind { get; init; }
+    public required string Kind
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("title")]
-    public required string Title { get; init; }
+    public required string Title
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("detail")]
-    public required string Detail { get; init; }
+    public required string Detail
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// A path in the app
     /// </summary>
     [JsonPropertyName("href")]
-    public required string Href { get; init; }
+    public required string Href
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC

@@ -14,7 +14,11 @@ public record RuleBranch
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?flb_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "rule_branch";
@@ -24,7 +28,11 @@ public record RuleBranch
     /// </summary>
     [JsonPropertyName("rule_id")]
     [RegularExpression("^(sample_)?flw_")]
-    public required string RuleId { get; init; }
+    public required string RuleId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("position")]
     public required int Position { get; init; }
@@ -36,10 +44,18 @@ public record RuleBranch
     /// A comparison <c>{ field, op, value }</c> or a group <c>{ all: [...] }</c>, <c>{ any: [...] }</c>, <c>{ not: ... }</c>. Numeric ranges are inclusive.
     /// </summary>
     [JsonPropertyName("conditions")]
-    public required Condition4 Conditions { get; init; }
+    public required ConditionRuleBranchAnyOf Conditions
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("rate_type")]
-    public required RateType RateType { get; init; }
+    public required RateType RateType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("rate_value")]
     public required int RateValue { get; init; }

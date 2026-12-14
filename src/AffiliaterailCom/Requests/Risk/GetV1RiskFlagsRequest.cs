@@ -9,7 +9,7 @@ public sealed record GetV1RiskFlagsRequest
 {
     public required string ProgramId { get; init; }
 
-    public Status1AffiliaterailComRiskApi? Status { get; init; }
+    public StatusOpen? Status { get; init; }
 
     public string? PartnerId { get; init; }
 

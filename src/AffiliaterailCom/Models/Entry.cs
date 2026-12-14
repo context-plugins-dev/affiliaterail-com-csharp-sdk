@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -8,11 +9,19 @@ namespace AffiliaterailCom.Models;
 public record Entry
 {
     [JsonPropertyName("kind")]
-    public required KindAffiliaterailComRecruitAffiliatesAiApi Kind { get; init; }
+    public required KindAffiliaterailComRecruitAffiliatesAiApi Kind
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("value")]
     [StringLength(320, MinimumLength = 1)]
-    public required string Value { get; init; }
+    public required string Value
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

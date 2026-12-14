@@ -7,7 +7,11 @@ namespace AffiliaterailCom.Models;
 public record Audience
 {
     [JsonPropertyName("source")]
-    public required Source Source { get; init; }
+    public required Source Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC
@@ -19,7 +23,11 @@ public record Audience
     public required int Included { get; init; }
 
     [JsonPropertyName("excluded")]
-    public required Excluded Excluded { get; init; }
+    public required Excluded Excluded
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

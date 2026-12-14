@@ -30,7 +30,7 @@ public sealed class Resources
     /// Delete a resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Deleted"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV1ResourcesByIdError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Resources
     /// List resources
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ResourceList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1ResourcesError"/> when the server returns an error response.</exception>
@@ -97,7 +97,7 @@ public sealed class Resources
     /// Retrieve a resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Resource"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1ResourcesByIdError"/> when the server returns an error response.</exception>
@@ -124,7 +124,7 @@ public sealed class Resources
     /// Create a link resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Resource"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1ResourcesError"/> when the server returns an error response.</exception>
@@ -154,7 +154,7 @@ public sealed class Resources
     /// Update a resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Resource"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1ResourcesByIdError"/> when the server returns an error response.</exception>

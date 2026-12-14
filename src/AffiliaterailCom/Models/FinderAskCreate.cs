@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -20,7 +21,11 @@ public record FinderAskCreate
     /// </summary>
     [JsonPropertyName("question")]
     [StringLength(400, MinimumLength = 1)]
-    public required string Question { get; init; }
+    public required string Question
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// How many matches to return, 1 to 25

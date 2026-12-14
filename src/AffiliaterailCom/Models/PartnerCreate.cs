@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Core.Validation;
 using AffiliaterailCom.Core.Validation.Attributes;
@@ -15,11 +18,19 @@ public record PartnerCreate
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("email")]
     [Format(FormatKind.Email)]
-    public required string Email { get; init; }
+    public required string Email
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("first_name")]
@@ -64,15 +75,61 @@ public record PartnerCreate
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status2AffiliaterailComPartnersApi? Status { get; init; } = Status2AffiliaterailComPartnersApi.Active;
+    public StatusPartnerCreate? Status { get; init; } = StatusPartnerCreate.Active;
 
     /// <summary>
     /// Your own key/value data, stored as given
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metadata")]
-    public IReadOnlyDictionary<string, object>? Metadata { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Metadata
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PartnerCreate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ProgramId.ValueEquals(other.ProgramId)
+            && Email.ValueEquals(other.Email)
+            && FirstName.ValueEquals(other.FirstName)
+            && LastName.ValueEquals(other.LastName)
+            && CompanyName.ValueEquals(other.CompanyName)
+            && WebsiteUrl.ValueEquals(other.WebsiteUrl)
+            && CountryCode.ValueEquals(other.CountryCode)
+            && Handle.ValueEquals(other.Handle)
+            && GroupId.ValueEquals(other.GroupId)
+            && Status.ValueEquals(other.Status)
+            && Metadata.ValueEquals(other.Metadata)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ProgramId);
+        hash.AddValue(Email);
+        hash.AddValue(FirstName);
+        hash.AddValue(LastName);
+        hash.AddValue(CompanyName);
+        hash.AddValue(WebsiteUrl);
+        hash.AddValue(CountryCode);
+        hash.AddValue(Handle);
+        hash.AddValue(GroupId);
+        hash.AddValue(Status);
+        hash.AddValue(Metadata);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

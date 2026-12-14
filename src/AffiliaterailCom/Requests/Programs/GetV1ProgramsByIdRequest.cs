@@ -22,5 +22,5 @@ public sealed record GetV1ProgramsByIdRequest
     /// <summary>
     /// Extras to include: stats
     /// </summary>
-    public Include1? Include { get; init; }
+    public IncludeGetV1ProgramsById? Include { get; init; }
 }

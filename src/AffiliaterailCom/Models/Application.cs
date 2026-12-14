@@ -1,6 +1,8 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Models.Enums;
 
@@ -13,7 +15,11 @@ public record Application
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?app_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "application";
@@ -23,7 +29,11 @@ public record Application
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>grp_…</c>)
@@ -40,17 +50,25 @@ public record Application
     public required string? PartnerId { get; init; }
 
     [JsonPropertyName("email")]
-    public required string Email { get; init; }
+    public required string Email
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("answers")]
-    public object? Answers { get; init; }
+    public JsonElement? Answers { get; init; }
 
     [JsonPropertyName("source")]
     public required string? Source { get; init; }
 
     [JsonPropertyName("status")]
-    public required Status Status { get; init; }
+    public required Status Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("reviewed_by_user_id")]
     public required string? ReviewedByUserId { get; init; }
@@ -78,4 +96,52 @@ public record Application
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Application? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Object.ValueEquals(other.Object)
+            && ProgramId.ValueEquals(other.ProgramId)
+            && GroupId.ValueEquals(other.GroupId)
+            && PartnerId.ValueEquals(other.PartnerId)
+            && Email.ValueEquals(other.Email)
+            && Answers.ValueEquals(other.Answers)
+            && Source.ValueEquals(other.Source)
+            && Status.ValueEquals(other.Status)
+            && ReviewedByUserId.ValueEquals(other.ReviewedByUserId)
+            && ReviewedAt.ValueEquals(other.ReviewedAt)
+            && RejectionReason.ValueEquals(other.RejectionReason)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Object);
+        hash.AddValue(ProgramId);
+        hash.AddValue(GroupId);
+        hash.AddValue(PartnerId);
+        hash.AddValue(Email);
+        hash.AddValue(Answers);
+        hash.AddValue(Source);
+        hash.AddValue(Status);
+        hash.AddValue(ReviewedByUserId);
+        hash.AddValue(ReviewedAt);
+        hash.AddValue(RejectionReason);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

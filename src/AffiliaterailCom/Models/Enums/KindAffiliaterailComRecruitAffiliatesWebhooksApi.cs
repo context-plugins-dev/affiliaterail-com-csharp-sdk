@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// <c>slack</c> sends a Slack message to a Slack incoming webhook address instead of signed JSON
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<KindAffiliaterailComRecruitAffiliatesWebhooksApi>))]
-public sealed record KindAffiliaterailComRecruitAffiliatesWebhooksApi : OpenStringEnum<KindAffiliaterailComRecruitAffiliatesWebhooksApi>
+public sealed class KindAffiliaterailComRecruitAffiliatesWebhooksApi : OpenStringEnum<KindAffiliaterailComRecruitAffiliatesWebhooksApi>
 {
     private KindAffiliaterailComRecruitAffiliatesWebhooksApi(string value) : base(value)
     {

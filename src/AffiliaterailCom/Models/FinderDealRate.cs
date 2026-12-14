@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -8,7 +9,11 @@ namespace AffiliaterailCom.Models;
 public record FinderDealRate
 {
     [JsonPropertyName("type")]
-    public required Type1 Type { get; init; }
+    public required TypeFinderDealRate Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Percent rates: basis points, 2000 is 20%

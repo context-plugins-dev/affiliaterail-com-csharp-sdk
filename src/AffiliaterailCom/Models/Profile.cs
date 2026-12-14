@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Models.Enums;
 
@@ -72,4 +74,40 @@ public record Profile
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Profile? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Topics.ValueEquals(other.Topics)
+            && Audience.ValueEquals(other.Audience)
+            && Formats.ValueEquals(other.Formats)
+            && Platforms.ValueEquals(other.Platforms)
+            && Brands.ValueEquals(other.Brands)
+            && SizeBand.ValueEquals(other.SizeBand)
+            && Language.ValueEquals(other.Language)
+            && Hashtags.ValueEquals(other.Hashtags)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Topics);
+        hash.AddValue(Audience);
+        hash.AddValue(Formats);
+        hash.AddValue(Platforms);
+        hash.AddValue(Brands);
+        hash.AddValue(SizeBand);
+        hash.AddValue(Language);
+        hash.AddValue(Hashtags);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

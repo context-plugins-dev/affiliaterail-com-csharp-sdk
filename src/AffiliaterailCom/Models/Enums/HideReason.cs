@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<HideReason>))]
-public sealed record HideReason : OpenStringEnum<HideReason>
+public sealed class HideReason : OpenStringEnum<HideReason>
 {
     private HideReason(string value) : base(value)
     {

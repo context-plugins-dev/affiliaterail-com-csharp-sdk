@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<TrackedBy>))]
-public sealed record TrackedBy : OpenStringEnum<TrackedBy>
+public sealed class TrackedBy : OpenStringEnum<TrackedBy>
 {
     private TrackedBy(string value) : base(value)
     {

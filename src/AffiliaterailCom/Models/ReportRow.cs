@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
 
@@ -12,7 +13,11 @@ public record ReportRow
     public required string? Key { get; init; }
 
     [JsonPropertyName("label")]
-    public required string Label { get; init; }
+    public required string Label
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("clicks")]
     public required int? Clicks { get; init; }

@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// <c>unverified</c> covers catch-all domains too
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Verification>))]
-public sealed record Verification : OpenStringEnum<Verification>
+public sealed class Verification : OpenStringEnum<Verification>
 {
     private Verification(string value) : base(value)
     {

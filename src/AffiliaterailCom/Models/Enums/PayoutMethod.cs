@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<PayoutMethod>))]
-public sealed record PayoutMethod : OpenStringEnum<PayoutMethod>
+public sealed class PayoutMethod : OpenStringEnum<PayoutMethod>
 {
     private PayoutMethod(string value) : base(value)
     {

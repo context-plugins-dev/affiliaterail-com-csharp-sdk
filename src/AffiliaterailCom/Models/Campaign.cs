@@ -13,7 +13,11 @@ public record Campaign
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?camp_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "campaign";
@@ -23,16 +27,32 @@ public record Campaign
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("subject")]
-    public required string Subject { get; init; }
+    public required string Subject
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("status")]
-    public required StatusAffiliaterailComMessagingApi Status { get; init; }
+    public required StatusAffiliaterailComMessagingApi Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC
@@ -47,7 +67,11 @@ public record Campaign
     public required DateTimeOffset? SentAt { get; init; }
 
     [JsonPropertyName("stats")]
-    public required StatsAffiliaterailComMessagingApi Stats { get; init; }
+    public required StatsAffiliaterailComMessagingApi Stats
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC

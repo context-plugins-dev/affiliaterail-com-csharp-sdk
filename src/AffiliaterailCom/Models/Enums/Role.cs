@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Role>))]
-public sealed record Role : OpenStringEnum<Role>
+public sealed class Role : OpenStringEnum<Role>
 {
     private Role(string value) : base(value)
     {

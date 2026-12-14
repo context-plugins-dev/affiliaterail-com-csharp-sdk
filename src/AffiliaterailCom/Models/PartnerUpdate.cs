@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Core.Validation;
 using AffiliaterailCom.Core.Validation.Attributes;
@@ -80,8 +83,58 @@ public record PartnerUpdate
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metadata")]
-    public IReadOnlyDictionary<string, object>? Metadata { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Metadata
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PartnerUpdate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return FirstName.ValueEquals(other.FirstName)
+            && LastName.ValueEquals(other.LastName)
+            && DisplayName.ValueEquals(other.DisplayName)
+            && CompanyName.ValueEquals(other.CompanyName)
+            && WebsiteUrl.ValueEquals(other.WebsiteUrl)
+            && CountryCode.ValueEquals(other.CountryCode)
+            && Handle.ValueEquals(other.Handle)
+            && GroupId.ValueEquals(other.GroupId)
+            && MinPayoutMinor.ValueEquals(other.MinPayoutMinor)
+            && Status.ValueEquals(other.Status)
+            && SuspensionReason.ValueEquals(other.SuspensionReason)
+            && TagIds.ValueEquals(other.TagIds)
+            && Metadata.ValueEquals(other.Metadata)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(FirstName);
+        hash.AddValue(LastName);
+        hash.AddValue(DisplayName);
+        hash.AddValue(CompanyName);
+        hash.AddValue(WebsiteUrl);
+        hash.AddValue(CountryCode);
+        hash.AddValue(Handle);
+        hash.AddValue(GroupId);
+        hash.AddValue(MinPayoutMinor);
+        hash.AddValue(Status);
+        hash.AddValue(SuspensionReason);
+        hash.AddValue(TagIds);
+        hash.AddValue(Metadata);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// Bucket size for the period dimension
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Granularity>))]
-public sealed record Granularity : OpenStringEnum<Granularity>
+public sealed class Granularity : OpenStringEnum<Granularity>
 {
     private Granularity(string value) : base(value)
     {

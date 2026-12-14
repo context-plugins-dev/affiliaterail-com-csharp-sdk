@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// <c>commission_created</c> when the sale produced a commission; <c>sale_recorded</c> when we accepted the sale and paid nobody (see <c>warnings</c> for why)
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ActivityOutcome>))]
-public sealed record ActivityOutcome : OpenStringEnum<ActivityOutcome>
+public sealed class ActivityOutcome : OpenStringEnum<ActivityOutcome>
 {
     private ActivityOutcome(string value) : base(value)
     {

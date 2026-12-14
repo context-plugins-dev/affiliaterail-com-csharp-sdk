@@ -17,7 +17,7 @@ public sealed record GetV1FinderLanesRequest
     /// <summary>
     /// Only this stage's lanes
     /// </summary>
-    public Stage12? Stage { get; init; }
+    public StageGetV1FinderLanes? Stage { get; init; }
 
     /// <summary>
     /// 1 to 100, default 25

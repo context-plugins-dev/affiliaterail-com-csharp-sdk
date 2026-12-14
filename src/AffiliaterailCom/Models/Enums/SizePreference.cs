@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SizePreference>))]
-public sealed record SizePreference : OpenStringEnum<SizePreference>
+public sealed class SizePreference : OpenStringEnum<SizePreference>
 {
     private SizePreference(string value) : base(value)
     {

@@ -30,7 +30,7 @@ public sealed class Groups
     /// Delete a group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Deleted"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV1GroupsByIdError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Groups
     /// List groups
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="GroupList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1GroupsError"/> when the server returns an error response.</exception>
@@ -97,7 +97,7 @@ public sealed class Groups
     /// Retrieve a group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Group"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1GroupsByIdError"/> when the server returns an error response.</exception>
@@ -124,7 +124,7 @@ public sealed class Groups
     /// Create a group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Group"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1GroupsError"/> when the server returns an error response.</exception>
@@ -151,7 +151,7 @@ public sealed class Groups
     /// Update a group
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Group"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1GroupsByIdError"/> when the server returns an error response.</exception>

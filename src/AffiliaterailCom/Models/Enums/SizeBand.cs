@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// nano is under 10k followers, micro 10k to 100k, mid 100k to 1m, macro over 1m
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SizeBand>))]
-public sealed record SizeBand : OpenStringEnum<SizeBand>
+public sealed class SizeBand : OpenStringEnum<SizeBand>
 {
     private SizeBand(string value) : base(value)
     {

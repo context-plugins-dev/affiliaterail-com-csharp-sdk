@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Core.Validation;
 using AffiliaterailCom.Core.Validation.Attributes;
@@ -15,7 +18,11 @@ public record CustomerCreate
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Attribute directly to a partner
@@ -65,8 +72,50 @@ public record CustomerCreate
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metadata")]
-    public IReadOnlyDictionary<string, object>? Metadata { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Metadata
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CustomerCreate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ProgramId.ValueEquals(other.ProgramId)
+            && PartnerId.ValueEquals(other.PartnerId)
+            && ClickId.ValueEquals(other.ClickId)
+            && Email.ValueEquals(other.Email)
+            && Name.ValueEquals(other.Name)
+            && Identifier.ValueEquals(other.Identifier)
+            && ExternalCustomerId.ValueEquals(other.ExternalCustomerId)
+            && Status.ValueEquals(other.Status)
+            && Metadata.ValueEquals(other.Metadata)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ProgramId);
+        hash.AddValue(PartnerId);
+        hash.AddValue(ClickId);
+        hash.AddValue(Email);
+        hash.AddValue(Name);
+        hash.AddValue(Identifier);
+        hash.AddValue(ExternalCustomerId);
+        hash.AddValue(Status);
+        hash.AddValue(Metadata);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -15,10 +16,18 @@ public record FinderLaneResult
     /// </summary>
     [JsonPropertyName("prospect_id")]
     [RegularExpression("^(sample_)?fdi_")]
-    public required string ProspectId { get; init; }
+    public required string ProspectId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("stage")]
-    public required Stage Stage { get; init; }
+    public required Stage Stage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("lane_id")]
     public required string? LaneId { get; init; }

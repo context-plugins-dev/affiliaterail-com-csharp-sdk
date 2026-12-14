@@ -37,7 +37,7 @@ Accessor: `client.Programs` · Source: `src/AffiliaterailCom/Api/Programs.cs` ·
 | --- | --- |
 | `GetV1ProgramsByIdRequest` | `src/AffiliaterailCom/Requests/Programs/GetV1ProgramsByIdRequest.cs` |
 | `Expand` | `src/AffiliaterailCom/Models/AnyOf/Expand.cs` |
-| `Include1` | `src/AffiliaterailCom/Models/AnyOf/Include1.cs` |
+| `IncludeGetV1ProgramsById` | `src/AffiliaterailCom/Models/AnyOf/IncludeGetV1ProgramsById.cs` |
 | `Program` | `src/AffiliaterailCom/Models/Program.cs` |
 | `GetV1ProgramsByIdError` | `src/AffiliaterailCom/Errors/GetV1ProgramsByIdError.cs` |
 | `Error` | `src/AffiliaterailCom/Models/Error.cs` |

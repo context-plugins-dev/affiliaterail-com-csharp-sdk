@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -12,7 +13,11 @@ public record FinderLane
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fpln_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_lane";
@@ -22,13 +27,25 @@ public record FinderLane
     /// </summary>
     [JsonPropertyName("brand_id")]
     [RegularExpression("^(sample_)?fbr_")]
-    public required string BrandId { get; init; }
+    public required string BrandId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("stage")]
-    public required Stage Stage { get; init; }
+    public required Stage Stage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("label")]
-    public required string Label { get; init; }
+    public required string Label
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Order inside its stage, from 0

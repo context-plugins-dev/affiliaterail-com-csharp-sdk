@@ -30,7 +30,7 @@ public sealed class Links
     /// Delete a link
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Deleted"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV1LinksByIdError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Links
     /// List links
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="LinkList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1LinksError"/> when the server returns an error response.</exception>
@@ -95,7 +95,7 @@ public sealed class Links
     /// Retrieve a link
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Link"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1LinksByIdError"/> when the server returns an error response.</exception>
@@ -122,7 +122,7 @@ public sealed class Links
     /// Create a link
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Link"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1LinksError"/> when the server returns an error response.</exception>
@@ -152,7 +152,7 @@ public sealed class Links
     /// Update a link
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Link"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1LinksByIdError"/> when the server returns an error response.</exception>

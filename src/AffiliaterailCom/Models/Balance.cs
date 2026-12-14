@@ -11,7 +11,11 @@ public record Balance
     /// <c>bal_&lt;partner_id&gt;_&lt;currency&gt;</c>
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "balance";
@@ -21,14 +25,22 @@ public record Balance
     /// </summary>
     [JsonPropertyName("partner_id")]
     [RegularExpression("^(sample_)?part_")]
-    public required string PartnerId { get; init; }
+    public required string PartnerId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-4217
     /// </summary>
     [JsonPropertyName("currency")]
     [StringLength(3, MinimumLength = 3)]
-    public required string Currency { get; init; }
+    public required string Currency
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Integer minor units (cents, pence). Never a float, never a string.

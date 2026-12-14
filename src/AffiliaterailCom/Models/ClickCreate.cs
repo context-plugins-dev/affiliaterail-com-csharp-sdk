@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -13,14 +14,22 @@ public record ClickCreate
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The partner handle or link value the visitor arrived with
     /// </summary>
     [JsonPropertyName("value")]
     [MinLength(1)]
-    public required string Value { get; init; }
+    public required string Value
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("param")]
@@ -28,14 +37,22 @@ public record ClickCreate
 
     [JsonPropertyName("landing_url")]
     [Format(FormatKind.Uri)]
-    public required string LandingUrl { get; init; }
+    public required string LandingUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Your stable identifier for this visitor; the same token across clicks makes one referral
     /// </summary>
     [JsonPropertyName("visitor_token")]
     [StringLength(128, MinimumLength = 8)]
-    public required string VisitorToken { get; init; }
+    public required string VisitorToken
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("referrer")]

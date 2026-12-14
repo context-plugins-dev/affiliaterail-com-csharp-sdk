@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
 
@@ -12,7 +13,11 @@ public record SearchForTheGap
     public string Type { get; } = "topic";
 
     [JsonPropertyName("seed")]
-    public required string Seed { get; init; }
+    public required string Seed
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

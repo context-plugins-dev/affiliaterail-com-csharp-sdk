@@ -40,7 +40,7 @@ public sealed record GetV1CustomersRequest
 
     public string? PartnerId { get; init; }
 
-    public Status1? Status { get; init; }
+    public StatusRefunded? Status { get; init; }
 
     public string? Email { get; init; }
 

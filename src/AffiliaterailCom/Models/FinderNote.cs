@@ -12,7 +12,11 @@ public record FinderNote
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fcn_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_note";
@@ -22,16 +26,28 @@ public record FinderNote
     /// </summary>
     [JsonPropertyName("prospect_id")]
     [RegularExpression("^(sample_)?fdi_")]
-    public required string ProspectId { get; init; }
+    public required string ProspectId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Plain text. A mention of a teammate reads as @Name.
     /// </summary>
     [JsonPropertyName("body")]
-    public required string Body { get; init; }
+    public required string Body
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("author")]
-    public required Author Author { get; init; }
+    public required Author Author
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC

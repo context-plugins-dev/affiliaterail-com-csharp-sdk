@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<LastDirection>))]
-public sealed record LastDirection : OpenStringEnum<LastDirection>
+public sealed class LastDirection : OpenStringEnum<LastDirection>
 {
     private LastDirection(string value) : base(value)
     {

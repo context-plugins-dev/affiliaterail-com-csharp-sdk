@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// <c>previous_period</c> (the default) returns the preceding window and the delta in the same response
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Compare>))]
-public sealed record Compare : OpenStringEnum<Compare>
+public sealed class Compare : OpenStringEnum<Compare>
 {
     private Compare(string value) : base(value)
     {

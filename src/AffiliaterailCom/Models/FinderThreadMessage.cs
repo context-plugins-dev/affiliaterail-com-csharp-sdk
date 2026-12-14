@@ -8,13 +8,21 @@ namespace AffiliaterailCom.Models;
 public record FinderThreadMessage
 {
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_message";
 
     [JsonPropertyName("direction")]
-    public required Direction Direction { get; init; }
+    public required Direction Direction
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// How an inbound message was read: <c>positive</c>, <c>question</c>, <c>bounce</c>, <c>out_of_office</c> and so on. Null for what you sent.

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Core.Validation;
 using AffiliaterailCom.Core.Validation.Attributes;
@@ -23,4 +25,30 @@ public record WebhookEndpointUpdate
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WebhookEndpointUpdate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Url.ValueEquals(other.Url)
+            && EventTypes.ValueEquals(other.EventTypes)
+            && Enabled.ValueEquals(other.Enabled)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Url);
+        hash.AddValue(EventTypes);
+        hash.AddValue(Enabled);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

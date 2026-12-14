@@ -12,7 +12,11 @@ public record Coupon
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?cpn_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "coupon";
@@ -22,7 +26,11 @@ public record Coupon
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>part_…</c>)
@@ -39,7 +47,11 @@ public record Coupon
     public required string? GroupId { get; init; }
 
     [JsonPropertyName("code")]
-    public required string Code { get; init; }
+    public required string Code
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The processor's own promotion id, and the only thing a sale is matched on

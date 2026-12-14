@@ -7,13 +7,25 @@ namespace AffiliaterailCom.Models;
 public record FinderRequestLogEntry
 {
     [JsonPropertyName("request_id")]
-    public required string RequestId { get; init; }
+    public required string RequestId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("method")]
-    public required string Method { get; init; }
+    public required string Method
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("path")]
-    public required string Path { get; init; }
+    public required string Path
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("status")]
     public required int Status { get; init; }

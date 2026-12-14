@@ -30,7 +30,7 @@ public sealed class RecruitAffiliatesWebhooks
     /// Delete a webhook endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderWebhookDeleted"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV1FinderWebhookEndpointsByIdError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class RecruitAffiliatesWebhooks
     /// List webhook endpoints
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderWebhookEndpointPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderWebhookEndpointsError"/> when the server returns an error response.</exception>
@@ -90,7 +90,7 @@ public sealed class RecruitAffiliatesWebhooks
     /// Retrieve a webhook endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderWebhookEndpoint"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderWebhookEndpointsByIdError"/> when the server returns an error response.</exception>
@@ -117,7 +117,7 @@ public sealed class RecruitAffiliatesWebhooks
     /// Recent deliveries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderWebhookDeliveryPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderWebhookEndpointsByIdDeliveriesError"/> when the server returns an error response.</exception>
@@ -147,7 +147,7 @@ public sealed class RecruitAffiliatesWebhooks
     /// Replay a delivery
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderWebhookReplay"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderWebhookDeliveriesByIdReplayError"/> when the server returns an error response.</exception>
@@ -177,7 +177,7 @@ public sealed class RecruitAffiliatesWebhooks
     /// Create a webhook endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderWebhookEndpointWithSecret"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderWebhookEndpointsError"/> when the server returns an error response.</exception>
@@ -207,7 +207,7 @@ public sealed class RecruitAffiliatesWebhooks
     /// Turn a webhook endpoint off or on
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderWebhookEndpoint"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderWebhookEndpointsByIdError"/> when the server returns an error response.</exception>
@@ -237,7 +237,7 @@ public sealed class RecruitAffiliatesWebhooks
     /// Rotate the signing secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderWebhookEndpointWithSecret"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderWebhookEndpointsByIdRotateSecretError"/> when the server returns an error response.</exception>
@@ -267,7 +267,7 @@ public sealed class RecruitAffiliatesWebhooks
     /// Send a test event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderWebhookTestResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderWebhookEndpointsByIdTestError"/> when the server returns an error response.</exception>

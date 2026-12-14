@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Models.Enums;
 
@@ -14,7 +15,11 @@ public record FinderProspect
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fdi_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_prospect";
@@ -24,22 +29,42 @@ public record FinderProspect
     /// </summary>
     [JsonPropertyName("brand_id")]
     [RegularExpression("^(sample_)?fbr_")]
-    public required string BrandId { get; init; }
+    public required string BrandId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("channel")]
-    public required Channel Channel { get; init; }
+    public required Channel Channel
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("source")]
-    public required string Source { get; init; }
+    public required string Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The domain, or the YouTube channel id
     /// </summary>
     [JsonPropertyName("key")]
-    public required string Key { get; init; }
+    public required string Key
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("url")]
     public required string? Url { get; init; }
@@ -63,10 +88,18 @@ public record FinderProspect
     public required string? FitLabel { get; init; }
 
     [JsonPropertyName("metrics")]
-    public required IReadOnlyList<FinderMetric> Metrics { get; init; }
+    public required IReadOnlyList<FinderMetric> Metrics
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("evidence")]
-    public required IReadOnlyList<FinderEvidence> Evidence { get; init; }
+    public required IReadOnlyList<FinderEvidence> Evidence
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("is_new")]
     public required bool IsNew { get; init; }
@@ -99,10 +132,18 @@ public record FinderProspect
     public required string? AssigneeUserId { get; init; }
 
     [JsonPropertyName("list_ids")]
-    public required IReadOnlyList<string> ListIds { get; init; }
+    public required IReadOnlyList<string> ListIds
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("tags")]
-    public required IReadOnlyList<string> Tags { get; init; }
+    public required IReadOnlyList<string> Tags
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("note")]
     public required string? Note { get; init; }
@@ -154,4 +195,94 @@ public record FinderProspect
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FinderProspect? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Object.ValueEquals(other.Object)
+            && BrandId.ValueEquals(other.BrandId)
+            && Channel.ValueEquals(other.Channel)
+            && Source.ValueEquals(other.Source)
+            && Key.ValueEquals(other.Key)
+            && Name.ValueEquals(other.Name)
+            && Url.ValueEquals(other.Url)
+            && Country.ValueEquals(other.Country)
+            && Language.ValueEquals(other.Language)
+            && Score.ValueEquals(other.Score)
+            && Fit.ValueEquals(other.Fit)
+            && FitLabel.ValueEquals(other.FitLabel)
+            && Metrics.ValueEquals(other.Metrics)
+            && Evidence.ValueEquals(other.Evidence)
+            && IsNew.ValueEquals(other.IsNew)
+            && Saved.ValueEquals(other.Saved)
+            && SavedAt.ValueEquals(other.SavedAt)
+            && Hidden.ValueEquals(other.Hidden)
+            && HiddenAt.ValueEquals(other.HiddenAt)
+            && HideReason.ValueEquals(other.HideReason)
+            && Stage.ValueEquals(other.Stage)
+            && AssigneeUserId.ValueEquals(other.AssigneeUserId)
+            && ListIds.ValueEquals(other.ListIds)
+            && Tags.ValueEquals(other.Tags)
+            && Note.ValueEquals(other.Note)
+            && Email.ValueEquals(other.Email)
+            && EmailVerification.ValueEquals(other.EmailVerification)
+            && EmailRevealedAt.ValueEquals(other.EmailRevealedAt)
+            && DoNotContact.ValueEquals(other.DoNotContact)
+            && Deal.ValueEquals(other.Deal)
+            && FollowUpOn.ValueEquals(other.FollowUpOn)
+            && LastSeenAt.ValueEquals(other.LastSeenAt)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Object);
+        hash.AddValue(BrandId);
+        hash.AddValue(Channel);
+        hash.AddValue(Source);
+        hash.AddValue(Key);
+        hash.AddValue(Name);
+        hash.AddValue(Url);
+        hash.AddValue(Country);
+        hash.AddValue(Language);
+        hash.AddValue(Score);
+        hash.AddValue(Fit);
+        hash.AddValue(FitLabel);
+        hash.AddValue(Metrics);
+        hash.AddValue(Evidence);
+        hash.AddValue(IsNew);
+        hash.AddValue(Saved);
+        hash.AddValue(SavedAt);
+        hash.AddValue(Hidden);
+        hash.AddValue(HiddenAt);
+        hash.AddValue(HideReason);
+        hash.AddValue(Stage);
+        hash.AddValue(AssigneeUserId);
+        hash.AddValue(ListIds);
+        hash.AddValue(Tags);
+        hash.AddValue(Note);
+        hash.AddValue(Email);
+        hash.AddValue(EmailVerification);
+        hash.AddValue(EmailRevealedAt);
+        hash.AddValue(DoNotContact);
+        hash.AddValue(Deal);
+        hash.AddValue(FollowUpOn);
+        hash.AddValue(LastSeenAt);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

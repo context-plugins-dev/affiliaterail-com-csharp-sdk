@@ -30,7 +30,7 @@ public sealed class PayoutBatches
     /// List payout batches
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PayoutBatchList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1PayoutBatchesError"/> when the server returns an error response.</exception>
@@ -64,7 +64,7 @@ public sealed class PayoutBatches
     /// Retrieve a payout batch
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PayoutBatch"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1PayoutBatchesByIdError"/> when the server returns an error response.</exception>
@@ -94,7 +94,7 @@ public sealed class PayoutBatches
     /// Generate a payout batch
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PayoutBatchRun"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1PayoutBatchesError"/> when the server returns an error response.</exception>

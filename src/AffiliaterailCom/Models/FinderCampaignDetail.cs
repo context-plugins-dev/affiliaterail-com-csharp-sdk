@@ -13,7 +13,11 @@ public record FinderCampaignDetail
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fca_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_campaign";
@@ -23,16 +27,28 @@ public record FinderCampaignDetail
     /// </summary>
     [JsonPropertyName("brand_id")]
     [RegularExpression("^(sample_)?fbr_")]
-    public required string BrandId { get; init; }
+    public required string BrandId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("inbox_id")]
     public required string? InboxId { get; init; }
 
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("state")]
-    public required State State { get; init; }
+    public required State State
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("audience")]
     public required Audience? Audience { get; init; }
@@ -56,7 +72,11 @@ public record FinderCampaignDetail
     public required DateTimeOffset UpdatedAt { get; init; }
 
     [JsonPropertyName("stats")]
-    public required FinderCampaignStats Stats { get; init; }
+    public required FinderCampaignStats Stats
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

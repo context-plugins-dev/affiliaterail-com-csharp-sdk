@@ -30,7 +30,7 @@ public sealed class Customers
     /// Delete a customer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Deleted"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV1CustomersByIdError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Customers
     /// List customers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CustomerList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1CustomersError"/> when the server returns an error response.</exception>
@@ -101,7 +101,7 @@ public sealed class Customers
     /// Retrieve a customer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Customer"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1CustomersByIdError"/> when the server returns an error response.</exception>
@@ -128,7 +128,7 @@ public sealed class Customers
     /// Create a customer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Customer"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1CustomersError"/> when the server returns an error response.</exception>
@@ -158,7 +158,7 @@ public sealed class Customers
     /// Update a customer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Customer"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1CustomersByIdError"/> when the server returns an error response.</exception>

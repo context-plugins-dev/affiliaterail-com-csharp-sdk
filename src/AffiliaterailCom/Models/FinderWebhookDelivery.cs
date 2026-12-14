@@ -13,7 +13,11 @@ public record FinderWebhookDelivery
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fwd_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_webhook_delivery";
@@ -23,16 +27,32 @@ public record FinderWebhookDelivery
     /// </summary>
     [JsonPropertyName("endpoint_id")]
     [RegularExpression("^(sample_)?fwe_")]
-    public required string EndpointId { get; init; }
+    public required string EndpointId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("event_id")]
-    public required string EventId { get; init; }
+    public required string EventId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("event_type")]
-    public required string EventType { get; init; }
+    public required string EventType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("status")]
-    public required StatusAffiliaterailComRecruitAffiliatesWebhooksApi Status { get; init; }
+    public required StatusAffiliaterailComRecruitAffiliatesWebhooksApi Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("attempts")]
     public required int Attempts { get; init; }
@@ -53,13 +73,21 @@ public record FinderWebhookDelivery
     /// What was sent. The signature headers are worked out with the secrets live now.
     /// </summary>
     [JsonPropertyName("request")]
-    public required RequestModel Request { get; init; }
+    public required RequestModel Request
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// What came back. Nulls before the first try.
     /// </summary>
     [JsonPropertyName("response")]
-    public required ResponseModel Response { get; init; }
+    public required ResponseModel Response
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

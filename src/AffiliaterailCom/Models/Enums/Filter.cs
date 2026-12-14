@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// One kind of reply
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Filter>))]
-public sealed record Filter : OpenStringEnum<Filter>
+public sealed class Filter : OpenStringEnum<Filter>
 {
     private Filter(string value) : base(value)
     {

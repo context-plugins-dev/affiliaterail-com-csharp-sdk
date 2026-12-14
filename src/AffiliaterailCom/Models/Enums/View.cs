@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// Default <c>discover</c>: matches scoring 60 and over, not saved-away, not hidden
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<View>))]
-public sealed record View : OpenStringEnum<View>
+public sealed class View : OpenStringEnum<View>
 {
     private View(string value) : base(value)
     {

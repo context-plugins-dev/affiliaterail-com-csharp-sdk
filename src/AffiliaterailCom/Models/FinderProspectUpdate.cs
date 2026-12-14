@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 
 namespace AffiliaterailCom.Models;
@@ -35,7 +37,7 @@ public record FinderProspectUpdate
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("do_not_contact")]
-    public DoNotContact1? DoNotContact { get; init; }
+    public DoNotContactFinderProspectUpdate? DoNotContact { get; init; }
 
     /// <summary>
     /// A follow-up date, <c>YYYY-MM-DD</c>, or null to clear it. Saved prospects only.
@@ -47,4 +49,34 @@ public record FinderProspectUpdate
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FinderProspectUpdate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return AssigneeUserId.ValueEquals(other.AssigneeUserId)
+            && Tags.ValueEquals(other.Tags)
+            && Note.ValueEquals(other.Note)
+            && DoNotContact.ValueEquals(other.DoNotContact)
+            && FollowUpOn.ValueEquals(other.FollowUpOn)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(AssigneeUserId);
+        hash.AddValue(Tags);
+        hash.AddValue(Note);
+        hash.AddValue(DoNotContact);
+        hash.AddValue(FollowUpOn);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

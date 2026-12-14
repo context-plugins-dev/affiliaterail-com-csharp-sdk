@@ -37,7 +37,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
 | `GetV1PartnersRequest` | `src/AffiliaterailCom/Requests/Partners/GetV1PartnersRequest.cs` |
 | `Expand` | `src/AffiliaterailCom/Models/AnyOf/Expand.cs` |
 | `Include` | `src/AffiliaterailCom/Models/AnyOf/Include.cs` |
-| `Status1AffiliaterailComPartnersApi` | `src/AffiliaterailCom/Models/Enums/Status1AffiliaterailComPartnersApi.cs` |
+| `StatusPending` | `src/AffiliaterailCom/Models/Enums/StatusPending.cs` |
 | `PartnerList` | `src/AffiliaterailCom/Models/PartnerList.cs` |
 | `GetV1PartnersError` | `src/AffiliaterailCom/Errors/GetV1PartnersError.cs` |
 | `Error` | `src/AffiliaterailCom/Models/Error.cs` |
@@ -68,7 +68,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
   - required: `Body`
 - **Returns**: `Partner`
 - **Error**: `ApiException<PostV1PartnersError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetV1Partners409Error1([NotNullWhen(true)] out V1Partners409Error1? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetV1Partners409ErrorPostV1Partners([NotNullWhen(true)] out V1Partners409ErrorPostV1Partners? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -77,7 +77,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
 | `Partner` | `src/AffiliaterailCom/Models/Partner.cs` |
 | `PostV1PartnersError` | `src/AffiliaterailCom/Errors/PostV1PartnersError.cs` |
 | `Error` | `src/AffiliaterailCom/Models/Error.cs` |
-| `V1Partners409Error1` | `src/AffiliaterailCom/Models/V1Partners409Error1.cs` |
+| `V1Partners409ErrorPostV1Partners` | `src/AffiliaterailCom/Models/V1Partners409ErrorPostV1Partners.cs` |
 
 ### PostV1PartnersById
 
@@ -103,7 +103,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
   - required: `Id`
 - **Returns**: `MagicLink`
 - **Error**: `ApiException<PostV1PartnersByIdSsoError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetJsonElement(out JsonElement value)` [501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

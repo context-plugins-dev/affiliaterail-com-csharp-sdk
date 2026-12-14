@@ -30,7 +30,7 @@ public sealed class Risk
     /// List risk flags
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RiskFlagList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1RiskFlagsError"/> when the server returns an error response.</exception>
@@ -66,7 +66,7 @@ public sealed class Risk
     /// Retrieve a risk flag
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RiskFlag"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1RiskFlagsByIdError"/> when the server returns an error response.</exception>
@@ -93,7 +93,7 @@ public sealed class Risk
     /// Resolve a risk flag
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RiskFlag"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1RiskFlagsByIdResolveError"/> when the server returns an error response.</exception>

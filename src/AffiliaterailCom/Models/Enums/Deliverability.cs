@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// What we know about whether the address takes mail: <c>verified</c> (the mail server accepted it), <c>catch_all</c> (the server accepts every address, so it may still bounce), <c>mx_ok</c> (not checked itself, but its domain has a mail server), <c>unchecked</c> (nothing checked, or the check timed out) or <c>invalid</c>. Null when nothing was found.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Deliverability>))]
-public sealed record Deliverability : OpenStringEnum<Deliverability>
+public sealed class Deliverability : OpenStringEnum<Deliverability>
 {
     private Deliverability(string value) : base(value)
     {

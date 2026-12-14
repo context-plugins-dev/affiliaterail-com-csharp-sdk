@@ -8,7 +8,11 @@ namespace AffiliaterailCom.Models;
 public record FinderCreditBalance
 {
     [JsonPropertyName("kind")]
-    public required Kind1AffiliaterailComRecruitAffiliatesAiApi Kind { get; init; }
+    public required KindSearch Kind
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// This period's allowance. Null means no limit.

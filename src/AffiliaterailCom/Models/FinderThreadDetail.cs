@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Models.Enums;
 
@@ -14,7 +15,11 @@ public record FinderThreadDetail
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fth_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_thread";
@@ -32,7 +37,11 @@ public record FinderThreadDetail
     public required string? InboxId { get; init; }
 
     [JsonPropertyName("inbox_address")]
-    public required string InboxAddress { get; init; }
+    public required string InboxAddress
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Null once the 30-day mail expiry has cleared it
@@ -86,8 +95,68 @@ public record FinderThreadDetail
     /// Oldest first. The API never returns message bodies: read them in the Mailroom.
     /// </summary>
     [JsonPropertyName("messages")]
-    public required IReadOnlyList<FinderThreadMessage> Messages { get; init; }
+    public required IReadOnlyList<FinderThreadMessage> Messages
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FinderThreadDetail? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Object.ValueEquals(other.Object)
+            && ProspectId.ValueEquals(other.ProspectId)
+            && Name.ValueEquals(other.Name)
+            && InboxId.ValueEquals(other.InboxId)
+            && InboxAddress.ValueEquals(other.InboxAddress)
+            && Subject.ValueEquals(other.Subject)
+            && ReplyKind.ValueEquals(other.ReplyKind)
+            && LastDirection.ValueEquals(other.LastDirection)
+            && LastMessageAt.ValueEquals(other.LastMessageAt)
+            && MessageCount.ValueEquals(other.MessageCount)
+            && NeedsReply.ValueEquals(other.NeedsReply)
+            && SnoozedUntil.ValueEquals(other.SnoozedUntil)
+            && HandledAt.ValueEquals(other.HandledAt)
+            && Stage.ValueEquals(other.Stage)
+            && OwnerUserId.ValueEquals(other.OwnerUserId)
+            && CampaignId.ValueEquals(other.CampaignId)
+            && Messages.ValueEquals(other.Messages)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Object);
+        hash.AddValue(ProspectId);
+        hash.AddValue(Name);
+        hash.AddValue(InboxId);
+        hash.AddValue(InboxAddress);
+        hash.AddValue(Subject);
+        hash.AddValue(ReplyKind);
+        hash.AddValue(LastDirection);
+        hash.AddValue(LastMessageAt);
+        hash.AddValue(MessageCount);
+        hash.AddValue(NeedsReply);
+        hash.AddValue(SnoozedUntil);
+        hash.AddValue(HandledAt);
+        hash.AddValue(Stage);
+        hash.AddValue(OwnerUserId);
+        hash.AddValue(CampaignId);
+        hash.AddValue(Messages);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

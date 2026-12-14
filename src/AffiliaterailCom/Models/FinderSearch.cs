@@ -13,7 +13,11 @@ public record FinderSearch
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fsc_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_search";
@@ -23,16 +27,28 @@ public record FinderSearch
     /// </summary>
     [JsonPropertyName("brand_id")]
     [RegularExpression("^(sample_)?fbr_")]
-    public required string BrandId { get; init; }
+    public required string BrandId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
-    public required Type2 Type { get; init; }
+    public required TypeFinderSearch Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// What was searched: the topic, the competitor's domain or handle, the YouTube channel, or for <c>clone</c> the creators it started from
     /// </summary>
     [JsonPropertyName("seed")]
-    public required string Seed { get; init; }
+    public required string Seed
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Topic and clone searches only
@@ -44,10 +60,18 @@ public record FinderSearch
     /// What the app calls it in Recent searches
     /// </summary>
     [JsonPropertyName("label")]
-    public required string Label { get; init; }
+    public required string Label
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("state")]
-    public required State1 State { get; init; }
+    public required StateFinderSearch State
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("found")]
     public required int Found { get; init; }

@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Core.Validation;
 using AffiliaterailCom.Core.Validation.Attributes;
@@ -16,7 +18,11 @@ public record Partner
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?part_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "partner";
@@ -26,7 +32,11 @@ public record Partner
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>grp_…</c>)
@@ -37,7 +47,11 @@ public record Partner
 
     [JsonPropertyName("email")]
     [Format(FormatKind.Email)]
-    public required string Email { get; init; }
+    public required string Email
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("first_name")]
     public required string? FirstName { get; init; }
@@ -64,10 +78,18 @@ public record Partner
     /// The <c>?ref=</c> value
     /// </summary>
     [JsonPropertyName("handle")]
-    public required string Handle { get; init; }
+    public required string Handle
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("status")]
-    public required Status1AffiliaterailComPartnersApi Status { get; init; }
+    public required StatusPending Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("decline_reason")]
     public required string? DeclineReason { get; init; }
@@ -80,7 +102,11 @@ public record Partner
     /// </summary>
     [JsonPropertyName("currency")]
     [StringLength(3, MinimumLength = 3)]
-    public required string Currency { get; init; }
+    public required string Currency
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Per-partner threshold override; null means the program's
@@ -113,7 +139,11 @@ public record Partner
     /// Your own key/value data, stored as given
     /// </summary>
     [JsonPropertyName("metadata")]
-    public required IReadOnlyDictionary<string, object>? Metadata { get; init; }
+    public required IReadOnlyDictionary<string, JsonElement>? Metadata
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("stats")]
@@ -133,4 +163,80 @@ public record Partner
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Partner? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Object.ValueEquals(other.Object)
+            && ProgramId.ValueEquals(other.ProgramId)
+            && GroupId.ValueEquals(other.GroupId)
+            && Email.ValueEquals(other.Email)
+            && FirstName.ValueEquals(other.FirstName)
+            && LastName.ValueEquals(other.LastName)
+            && DisplayName.ValueEquals(other.DisplayName)
+            && CompanyName.ValueEquals(other.CompanyName)
+            && WebsiteUrl.ValueEquals(other.WebsiteUrl)
+            && CountryCode.ValueEquals(other.CountryCode)
+            && LanguageCode.ValueEquals(other.LanguageCode)
+            && Handle.ValueEquals(other.Handle)
+            && Status.ValueEquals(other.Status)
+            && DeclineReason.ValueEquals(other.DeclineReason)
+            && SuspensionReason.ValueEquals(other.SuspensionReason)
+            && Currency.ValueEquals(other.Currency)
+            && MinPayoutMinor.ValueEquals(other.MinPayoutMinor)
+            && TermsAcceptedAt.ValueEquals(other.TermsAcceptedAt)
+            && TermsVersion.ValueEquals(other.TermsVersion)
+            && CompletedOnboarding.ValueEquals(other.CompletedOnboarding)
+            && EmailFirstReferral.ValueEquals(other.EmailFirstReferral)
+            && EmailNewReferral.ValueEquals(other.EmailNewReferral)
+            && EmailPayoutPaid.ValueEquals(other.EmailPayoutPaid)
+            && Metadata.ValueEquals(other.Metadata)
+            && Stats.ValueEquals(other.Stats)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Object);
+        hash.AddValue(ProgramId);
+        hash.AddValue(GroupId);
+        hash.AddValue(Email);
+        hash.AddValue(FirstName);
+        hash.AddValue(LastName);
+        hash.AddValue(DisplayName);
+        hash.AddValue(CompanyName);
+        hash.AddValue(WebsiteUrl);
+        hash.AddValue(CountryCode);
+        hash.AddValue(LanguageCode);
+        hash.AddValue(Handle);
+        hash.AddValue(Status);
+        hash.AddValue(DeclineReason);
+        hash.AddValue(SuspensionReason);
+        hash.AddValue(Currency);
+        hash.AddValue(MinPayoutMinor);
+        hash.AddValue(TermsAcceptedAt);
+        hash.AddValue(TermsVersion);
+        hash.AddValue(CompletedOnboarding);
+        hash.AddValue(EmailFirstReferral);
+        hash.AddValue(EmailNewReferral);
+        hash.AddValue(EmailPayoutPaid);
+        hash.AddValue(Metadata);
+        hash.AddValue(Stats);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

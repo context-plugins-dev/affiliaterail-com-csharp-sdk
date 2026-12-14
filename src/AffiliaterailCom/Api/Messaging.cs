@@ -30,7 +30,7 @@ public sealed class Messaging
     /// List campaigns
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CampaignList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1CampaignsError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Messaging
     /// Retrieve a campaign
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Campaign"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1CampaignsByIdError"/> when the server returns an error response.</exception>
@@ -87,7 +87,7 @@ public sealed class Messaging
     /// List sequences
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SequenceList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1SequencesError"/> when the server returns an error response.</exception>
@@ -117,7 +117,7 @@ public sealed class Messaging
     /// Send a campaign
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Campaign"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1CampaignsByIdSendError"/> when the server returns an error response.</exception>
@@ -147,7 +147,7 @@ public sealed class Messaging
     /// Pause a sequence
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Sequence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1SequencesByIdPauseError"/> when the server returns an error response.</exception>
@@ -177,7 +177,7 @@ public sealed class Messaging
     /// Resume a sequence
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Sequence"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1SequencesByIdResumeError"/> when the server returns an error response.</exception>

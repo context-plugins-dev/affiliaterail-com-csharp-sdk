@@ -30,7 +30,7 @@ public sealed class WebhookEndpoints
     /// Delete a webhook endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Deleted"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV1WebhookEndpointsByIdError"/> when the server returns an error response.</exception>
@@ -57,7 +57,7 @@ public sealed class WebhookEndpoints
     /// List webhook endpoints
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WebhookEndpointList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1WebhookEndpointsError"/> when the server returns an error response.</exception>
@@ -94,7 +94,7 @@ public sealed class WebhookEndpoints
     /// Retrieve a webhook endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WebhookEndpoint"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1WebhookEndpointsByIdError"/> when the server returns an error response.</exception>
@@ -121,7 +121,7 @@ public sealed class WebhookEndpoints
     /// Recent deliveries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1WebhookEndpointsDeliveriesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1WebhookEndpointsByIdDeliveriesError"/> when the server returns an error response.</exception>
@@ -150,7 +150,7 @@ public sealed class WebhookEndpoints
     /// <summary>
     /// The event catalogue
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1WebhookEventsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1WebhookEventsError"/> when the server returns an error response.</exception>
@@ -179,7 +179,7 @@ public sealed class WebhookEndpoints
     /// Replay a delivery
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1WebhookDeliveriesReplayResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1WebhookDeliveriesByIdReplayError"/> when the server returns an error response.</exception>
@@ -209,7 +209,7 @@ public sealed class WebhookEndpoints
     /// Create a webhook endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WebhookEndpoint"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1WebhookEndpointsError"/> when the server returns an error response.</exception>
@@ -239,7 +239,7 @@ public sealed class WebhookEndpoints
     /// Update a webhook endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WebhookEndpoint"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1WebhookEndpointsByIdError"/> when the server returns an error response.</exception>
@@ -266,7 +266,7 @@ public sealed class WebhookEndpoints
     /// Send a test event
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="V1WebhookEndpointsPingResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1WebhookEndpointsByIdPingError"/> when the server returns an error response.</exception>
@@ -296,7 +296,7 @@ public sealed class WebhookEndpoints
     /// Rotate the signing secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WebhookEndpoint"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1WebhookEndpointsByIdRotateSecretError"/> when the server returns an error response.</exception>

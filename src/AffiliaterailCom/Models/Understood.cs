@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 
 namespace AffiliaterailCom.Models;
@@ -63,4 +65,50 @@ public record Understood
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Understood? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Topic.ValueEquals(other.Topic)
+            && Country.ValueEquals(other.Country)
+            && Language.ValueEquals(other.Language)
+            && Types.ValueEquals(other.Types)
+            && Network.ValueEquals(other.Network)
+            && OpenToBrandWork.ValueEquals(other.OpenToBrandWork)
+            && PromotesRival.ValueEquals(other.PromotesRival)
+            && MentionsBrand.ValueEquals(other.MentionsBrand)
+            && PostedWithinDays.ValueEquals(other.PostedWithinDays)
+            && AudienceMin.ValueEquals(other.AudienceMin)
+            && AudienceMax.ValueEquals(other.AudienceMax)
+            && HasEmail.ValueEquals(other.HasEmail)
+            && CouponSites.ValueEquals(other.CouponSites)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Topic);
+        hash.AddValue(Country);
+        hash.AddValue(Language);
+        hash.AddValue(Types);
+        hash.AddValue(Network);
+        hash.AddValue(OpenToBrandWork);
+        hash.AddValue(PromotesRival);
+        hash.AddValue(MentionsBrand);
+        hash.AddValue(PostedWithinDays);
+        hash.AddValue(AudienceMin);
+        hash.AddValue(AudienceMax);
+        hash.AddValue(HasEmail);
+        hash.AddValue(CouponSites);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

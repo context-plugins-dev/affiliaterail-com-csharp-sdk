@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
 
@@ -24,10 +25,18 @@ public record ReportDelta
     public required CountDelta? Refunded { get; init; }
 
     [JsonPropertyName("revenue")]
-    public required MoneyDelta Revenue { get; init; }
+    public required MoneyDelta Revenue
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("commissions")]
-    public required MoneyDelta Commissions { get; init; }
+    public required MoneyDelta Commissions
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

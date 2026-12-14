@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// <c>boost</c> ranks target countries higher; <c>hide</c> leaves known other countries out of Discover
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Strictness>))]
-public sealed record Strictness : OpenStringEnum<Strictness>
+public sealed class Strictness : OpenStringEnum<Strictness>
 {
     private Strictness(string value) : base(value)
     {

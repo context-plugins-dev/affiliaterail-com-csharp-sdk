@@ -13,7 +13,11 @@ public record FinderThread
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fth_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_thread";
@@ -31,7 +35,11 @@ public record FinderThread
     public required string? InboxId { get; init; }
 
     [JsonPropertyName("inbox_address")]
-    public required string InboxAddress { get; init; }
+    public required string InboxAddress
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Null once the 30-day mail expiry has cleared it

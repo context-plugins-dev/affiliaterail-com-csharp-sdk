@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<TriggerAffiliaterailComMessagingApi>))]
-public sealed record TriggerAffiliaterailComMessagingApi : OpenStringEnum<TriggerAffiliaterailComMessagingApi>
+public sealed class TriggerAffiliaterailComMessagingApi : OpenStringEnum<TriggerAffiliaterailComMessagingApi>
 {
     private TriggerAffiliaterailComMessagingApi(string value) : base(value)
     {

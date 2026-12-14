@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -15,7 +16,11 @@ public record FinderRevealResult
     /// </summary>
     [JsonPropertyName("prospect_id")]
     [RegularExpression("^(sample_)?fdi_")]
-    public required string ProspectId { get; init; }
+    public required string ProspectId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// True when a usable address came back, or the prospect already had one

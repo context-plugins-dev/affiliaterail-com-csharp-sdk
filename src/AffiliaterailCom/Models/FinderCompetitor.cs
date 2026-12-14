@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
 
@@ -6,7 +7,11 @@ namespace AffiliaterailCom.Models;
 public record FinderCompetitor
 {
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("domain")]
     public required string? Domain { get; init; }

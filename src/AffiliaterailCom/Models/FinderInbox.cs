@@ -12,16 +12,28 @@ public record FinderInbox
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fin_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_inbox";
 
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("state")]
-    public required string State { get; init; }
+    public required string State
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("kind")]
     public required string? Kind { get; init; }

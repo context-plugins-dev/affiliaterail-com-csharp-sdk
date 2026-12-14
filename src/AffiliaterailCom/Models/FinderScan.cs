@@ -12,16 +12,28 @@ public record FinderScan
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fsc_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_scan";
 
     [JsonPropertyName("trigger")]
-    public required string Trigger { get; init; }
+    public required string Trigger
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("state")]
-    public required string State { get; init; }
+    public required string State
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("found")]
     public required int Found { get; init; }

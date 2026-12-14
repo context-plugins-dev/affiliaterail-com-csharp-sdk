@@ -30,7 +30,7 @@ public sealed class Partners
     /// Delete a partner
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Deleted"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV1PartnersByIdError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Partners
     /// List partners
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PartnerList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1PartnersError"/> when the server returns an error response.</exception>
@@ -99,7 +99,7 @@ public sealed class Partners
     /// Retrieve a partner
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Partner"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1PartnersByIdError"/> when the server returns an error response.</exception>
@@ -126,7 +126,7 @@ public sealed class Partners
     /// Create a partner
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Partner"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1PartnersError"/> when the server returns an error response.</exception>
@@ -156,7 +156,7 @@ public sealed class Partners
     /// Update a partner
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Partner"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1PartnersByIdError"/> when the server returns an error response.</exception>
@@ -183,7 +183,7 @@ public sealed class Partners
     /// Mint a sign-in link
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MagicLink"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1PartnersByIdSsoError"/> when the server returns an error response.</exception>

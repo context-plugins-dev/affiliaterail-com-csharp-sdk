@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -32,7 +33,11 @@ public record PartnerStats
     /// </summary>
     [JsonPropertyName("currency")]
     [StringLength(3, MinimumLength = 3)]
-    public required string Currency { get; init; }
+    public required string Currency
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

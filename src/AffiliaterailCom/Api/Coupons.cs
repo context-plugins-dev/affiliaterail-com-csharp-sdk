@@ -30,7 +30,7 @@ public sealed class Coupons
     /// Delete a coupon
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Deleted"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV1CouponsByIdError"/> when the server returns an error response.</exception>
@@ -57,7 +57,7 @@ public sealed class Coupons
     /// List coupons
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CouponList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1CouponsError"/> when the server returns an error response.</exception>
@@ -95,7 +95,7 @@ public sealed class Coupons
     /// Retrieve a coupon
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Coupon"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1CouponsByIdError"/> when the server returns an error response.</exception>
@@ -122,7 +122,7 @@ public sealed class Coupons
     /// Create a coupon
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Coupon"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1CouponsError"/> when the server returns an error response.</exception>
@@ -149,7 +149,7 @@ public sealed class Coupons
     /// Update a coupon
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Coupon"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1CouponsByIdError"/> when the server returns an error response.</exception>

@@ -38,7 +38,7 @@ public sealed record GetV1PartnersRequest
     /// </summary>
     public Include? Include { get; init; }
 
-    public Status1AffiliaterailComPartnersApi? Status { get; init; }
+    public StatusPending? Status { get; init; }
 
     public string? GroupId { get; init; }
 

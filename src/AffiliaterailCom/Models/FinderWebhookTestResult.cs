@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -14,13 +15,21 @@ public record FinderWebhookTestResult
     /// </summary>
     [JsonPropertyName("delivery_id")]
     [RegularExpression("^(sample_)?fwd_")]
-    public required string DeliveryId { get; init; }
+    public required string DeliveryId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// <c>delivered</c>, <c>failed</c>, <c>retry</c>, <c>skipped</c> or <c>pending</c>. A test is never retried.
     /// </summary>
     [JsonPropertyName("outcome")]
-    public required string Outcome { get; init; }
+    public required string Outcome
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("response_status")]
     public required int? ResponseStatus { get; init; }

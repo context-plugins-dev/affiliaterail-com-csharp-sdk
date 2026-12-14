@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Models.Enums;
 
@@ -14,7 +16,11 @@ public record Customer
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?cus_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "customer";
@@ -24,14 +30,22 @@ public record Customer
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>part_…</c>)
     /// </summary>
     [JsonPropertyName("partner_id")]
     [RegularExpression("^(sample_)?part_")]
-    public required string PartnerId { get; init; }
+    public required string PartnerId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>ref_…</c>)
@@ -73,10 +87,18 @@ public record Customer
     public required string? Identifier { get; init; }
 
     [JsonPropertyName("status")]
-    public required Status1 Status { get; init; }
+    public required StatusRefunded Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("tracked_by")]
-    public required TrackedBy TrackedBy { get; init; }
+    public required TrackedBy TrackedBy
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC
@@ -94,7 +116,11 @@ public record Customer
     /// Your own key/value data, stored as given
     /// </summary>
     [JsonPropertyName("metadata")]
-    public required IReadOnlyDictionary<string, object>? Metadata { get; init; }
+    public required IReadOnlyDictionary<string, JsonElement>? Metadata
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// ISO-8601, UTC
@@ -110,4 +136,64 @@ public record Customer
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Customer? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Object.ValueEquals(other.Object)
+            && ProgramId.ValueEquals(other.ProgramId)
+            && PartnerId.ValueEquals(other.PartnerId)
+            && ReferralId.ValueEquals(other.ReferralId)
+            && LinkId.ValueEquals(other.LinkId)
+            && CouponId.ValueEquals(other.CouponId)
+            && Processor.ValueEquals(other.Processor)
+            && ExternalCustomerId.ValueEquals(other.ExternalCustomerId)
+            && ExternalSubscriptionId.ValueEquals(other.ExternalSubscriptionId)
+            && Email.ValueEquals(other.Email)
+            && Name.ValueEquals(other.Name)
+            && Identifier.ValueEquals(other.Identifier)
+            && Status.ValueEquals(other.Status)
+            && TrackedBy.ValueEquals(other.TrackedBy)
+            && LeadAt.ValueEquals(other.LeadAt)
+            && ConvertedAt.ValueEquals(other.ConvertedAt)
+            && Metadata.ValueEquals(other.Metadata)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Object);
+        hash.AddValue(ProgramId);
+        hash.AddValue(PartnerId);
+        hash.AddValue(ReferralId);
+        hash.AddValue(LinkId);
+        hash.AddValue(CouponId);
+        hash.AddValue(Processor);
+        hash.AddValue(ExternalCustomerId);
+        hash.AddValue(ExternalSubscriptionId);
+        hash.AddValue(Email);
+        hash.AddValue(Name);
+        hash.AddValue(Identifier);
+        hash.AddValue(Status);
+        hash.AddValue(TrackedBy);
+        hash.AddValue(LeadAt);
+        hash.AddValue(ConvertedAt);
+        hash.AddValue(Metadata);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

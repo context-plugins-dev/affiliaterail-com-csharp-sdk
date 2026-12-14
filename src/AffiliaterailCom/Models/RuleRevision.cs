@@ -12,7 +12,11 @@ public record RuleRevision
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?flr_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "rule_revision";
@@ -22,20 +26,32 @@ public record RuleRevision
     /// </summary>
     [JsonPropertyName("rule_id")]
     [RegularExpression("^(sample_)?flw_")]
-    public required string RuleId { get; init; }
+    public required string RuleId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The rule as it was BEFORE this edit
     /// </summary>
     [JsonPropertyName("snapshot")]
-    public required RuleSnapshot Snapshot { get; init; }
+    public required RuleSnapshot Snapshot
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The signed-in merchant who saved the edit, or null when it came from the API, an import or a job

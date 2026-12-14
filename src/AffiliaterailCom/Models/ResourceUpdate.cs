@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Core.Validation;
 using AffiliaterailCom.Core.Validation.Attributes;
@@ -41,4 +43,36 @@ public record ResourceUpdate
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ResourceUpdate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Title.ValueEquals(other.Title)
+            && Url.ValueEquals(other.Url)
+            && Folder.ValueEquals(other.Folder)
+            && GroupIds.ValueEquals(other.GroupIds)
+            && TagIds.ValueEquals(other.TagIds)
+            && Published.ValueEquals(other.Published)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Title);
+        hash.AddValue(Url);
+        hash.AddValue(Folder);
+        hash.AddValue(GroupIds);
+        hash.AddValue(TagIds);
+        hash.AddValue(Published);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

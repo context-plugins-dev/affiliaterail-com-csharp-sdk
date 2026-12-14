@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -11,7 +12,11 @@ public record FinderStageChange
     /// <c>activated</c> can't be set by hand: agree the terms and add them to AffiliateRail in the app.
     /// </summary>
     [JsonPropertyName("stage")]
-    public required Stage7 Stage { get; init; }
+    public required StageFinderStageChange Stage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Required for <c>declined</c> and <c>on_hold</c>: a reason key from the app's list

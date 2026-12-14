@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<RateType>))]
-public sealed record RateType : OpenStringEnum<RateType>
+public sealed class RateType : OpenStringEnum<RateType>
 {
     private RateType(string value) : base(value)
     {

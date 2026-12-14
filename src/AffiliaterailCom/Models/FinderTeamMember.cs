@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Models.Enums;
@@ -10,7 +11,11 @@ public record FinderTeamMember
     /// The team member id, as webhook events name it (<c>tm_...</c>)
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_team_member";
@@ -19,13 +24,25 @@ public record FinderTeamMember
     /// What <c>assignee_user_id</c> and <c>author_user_id</c> take
     /// </summary>
     [JsonPropertyName("user_id")]
-    public required string UserId { get; init; }
+    public required string UserId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("role")]
-    public required Role Role { get; init; }
+    public required Role Role
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Shown only when the key was made by an owner or an admin

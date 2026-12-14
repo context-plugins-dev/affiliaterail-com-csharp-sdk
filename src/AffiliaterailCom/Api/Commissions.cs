@@ -30,7 +30,7 @@ public sealed class Commissions
     /// List commissions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CommissionList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1CommissionsError"/> when the server returns an error response.</exception>
@@ -72,7 +72,7 @@ public sealed class Commissions
     /// Retrieve a commission
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Commission"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1CommissionsByIdError"/> when the server returns an error response.</exception>
@@ -99,7 +99,7 @@ public sealed class Commissions
     /// What matures between two dates
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MaturingCommissionList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1CommissionsMaturingError"/> when the server returns an error response.</exception>
@@ -140,7 +140,7 @@ public sealed class Commissions
     /// Create a manual commission
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Commission"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1CommissionsError"/> when the server returns an error response.</exception>
@@ -170,7 +170,7 @@ public sealed class Commissions
     /// Approve a commission
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Commission"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1CommissionsByIdApproveError"/> when the server returns an error response.</exception>
@@ -200,7 +200,7 @@ public sealed class Commissions
     /// Reject a commission
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Commission"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1CommissionsByIdRejectError"/> when the server returns an error response.</exception>

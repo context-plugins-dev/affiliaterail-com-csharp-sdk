@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
 
@@ -12,10 +13,18 @@ public record V1WebhookDeliveriesReplayResponse
     /// The new pending delivery
     /// </summary>
     [JsonPropertyName("delivery_id")]
-    public required string DeliveryId { get; init; }
+    public required string DeliveryId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("replay_of")]
-    public required string ReplayOf { get; init; }
+    public required string ReplayOf
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

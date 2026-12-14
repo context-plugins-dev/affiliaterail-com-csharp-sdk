@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -19,7 +20,11 @@ public record RiskFlagResolve
     /// </summary>
     [JsonPropertyName("note")]
     [StringLength(1000, MinimumLength = 1)]
-    public required string Note { get; init; }
+    public required string Note
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

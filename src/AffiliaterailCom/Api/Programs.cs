@@ -30,7 +30,7 @@ public sealed class Programs
     /// List programs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ProgramList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1ProgramsError"/> when the server returns an error response.</exception>
@@ -65,7 +65,7 @@ public sealed class Programs
     /// Retrieve a program
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Program"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1ProgramsByIdError"/> when the server returns an error response.</exception>
@@ -92,7 +92,7 @@ public sealed class Programs
     /// Update a program
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Program"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1ProgramsByIdError"/> when the server returns an error response.</exception>

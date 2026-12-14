@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -11,7 +12,11 @@ public record FinderNoteCreate
     /// </summary>
     [JsonPropertyName("body")]
     [StringLength(5000, MinimumLength = 1)]
-    public required string Body { get; init; }
+    public required string Body
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// A teammate's <c>user_id</c> from <c>GET /team</c>. Leave it out and the note is from whoever made the key, or the account owner if they've left.

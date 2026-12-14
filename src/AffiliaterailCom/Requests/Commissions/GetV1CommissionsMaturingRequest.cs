@@ -53,5 +53,5 @@ public sealed record GetV1CommissionsMaturingRequest
     /// <summary>
     /// Default: both
     /// </summary>
-    public Status2? Status { get; init; }
+    public StatusGetV1CommissionsMaturing? Status { get; init; }
 }

@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// Why they're not a fit. Some reasons also tune the brand's settings; <c>effects</c> in the answer says which.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Reason>))]
-public sealed record Reason : OpenStringEnum<Reason>
+public sealed class Reason : OpenStringEnum<Reason>
 {
     private Reason(string value) : base(value)
     {

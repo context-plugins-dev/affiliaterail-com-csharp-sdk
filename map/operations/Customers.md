@@ -37,7 +37,7 @@ Accessor: `client.Customers` · Source: `src/AffiliaterailCom/Api/Customers.cs` 
 | `GetV1CustomersRequest` | `src/AffiliaterailCom/Requests/Customers/GetV1CustomersRequest.cs` |
 | `Expand` | `src/AffiliaterailCom/Models/AnyOf/Expand.cs` |
 | `Include` | `src/AffiliaterailCom/Models/AnyOf/Include.cs` |
-| `Status1` | `src/AffiliaterailCom/Models/Enums/Status1.cs` |
+| `StatusRefunded` | `src/AffiliaterailCom/Models/Enums/StatusRefunded.cs` |
 | `CustomerList` | `src/AffiliaterailCom/Models/CustomerList.cs` |
 | `GetV1CustomersError` | `src/AffiliaterailCom/Errors/GetV1CustomersError.cs` |
 | `Error` | `src/AffiliaterailCom/Models/Error.cs` |

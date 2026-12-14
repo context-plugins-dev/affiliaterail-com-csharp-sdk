@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// <c>dismissed</c> closes it as a false alarm
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<StatusAffiliaterailComRiskApi>))]
-public sealed record StatusAffiliaterailComRiskApi : OpenStringEnum<StatusAffiliaterailComRiskApi>
+public sealed class StatusAffiliaterailComRiskApi : OpenStringEnum<StatusAffiliaterailComRiskApi>
 {
     private StatusAffiliaterailComRiskApi(string value) : base(value)
     {

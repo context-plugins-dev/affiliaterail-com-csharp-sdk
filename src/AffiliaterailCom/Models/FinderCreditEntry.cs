@@ -13,13 +13,21 @@ public record FinderCreditEntry
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fce_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_credit_entry";
 
     [JsonPropertyName("kind")]
-    public required Kind1AffiliaterailComRecruitAffiliatesAiApi Kind { get; init; }
+    public required KindSearch Kind
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Negative for a spend, positive for a refund or a bonus
@@ -28,7 +36,11 @@ public record FinderCreditEntry
     public required int Amount { get; init; }
 
     [JsonPropertyName("reason")]
-    public required string Reason { get; init; }
+    public required string Reason
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The prospect a reveal was for, or the search

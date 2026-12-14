@@ -112,7 +112,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 | Type | Source |
 | --- | --- |
 | `GetV1FinderCreditsLedgerRequest` | `src/AffiliaterailCom/Requests/RecruitAffiliatesAi/GetV1FinderCreditsLedgerRequest.cs` |
-| `Kind1AffiliaterailComRecruitAffiliatesAiApi` | `src/AffiliaterailCom/Models/Enums/Kind1AffiliaterailComRecruitAffiliatesAiApi.cs` |
+| `KindSearch` | `src/AffiliaterailCom/Models/Enums/KindSearch.cs` |
 | `FinderCreditEntryPage` | `src/AffiliaterailCom/Models/FinderCreditEntryPage.cs` |
 | `GetV1FinderCreditsLedgerError` | `src/AffiliaterailCom/Errors/GetV1FinderCreditsLedgerError.cs` |
 | `FinderError` | `src/AffiliaterailCom/Models/FinderError.cs` |
@@ -177,7 +177,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 | Type | Source |
 | --- | --- |
 | `GetV1FinderLanesRequest` | `src/AffiliaterailCom/Requests/RecruitAffiliatesAi/GetV1FinderLanesRequest.cs` |
-| `Stage12` | `src/AffiliaterailCom/Models/Enums/Stage12.cs` |
+| `StageGetV1FinderLanes` | `src/AffiliaterailCom/Models/Enums/StageGetV1FinderLanes.cs` |
 | `FinderLanePage` | `src/AffiliaterailCom/Models/FinderLanePage.cs` |
 | `GetV1FinderLanesError` | `src/AffiliaterailCom/Errors/GetV1FinderLanesError.cs` |
 | `FinderError` | `src/AffiliaterailCom/Models/FinderError.cs` |
@@ -331,7 +331,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 | Type | Source |
 | --- | --- |
 | `GetV1FinderSavedRequest` | `src/AffiliaterailCom/Requests/RecruitAffiliatesAi/GetV1FinderSavedRequest.cs` |
-| `View1` | `src/AffiliaterailCom/Models/Enums/View1.cs` |
+| `ViewGetV1FinderSaved` | `src/AffiliaterailCom/Models/Enums/ViewGetV1FinderSaved.cs` |
 | `Channel` | `src/AffiliaterailCom/Models/Enums/Channel.cs` |
 | `Fit` | `src/AffiliaterailCom/Models/Enums/Fit.cs` |
 | `Stage` | `src/AffiliaterailCom/Models/Enums/Stage.cs` |
@@ -449,7 +449,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 | Type | Source |
 | --- | --- |
 | `GetV1FinderThreadsRequest` | `src/AffiliaterailCom/Requests/RecruitAffiliatesAi/GetV1FinderThreadsRequest.cs` |
-| `View2` | `src/AffiliaterailCom/Models/Enums/View2.cs` |
+| `ViewGetV1FinderThreads` | `src/AffiliaterailCom/Models/Enums/ViewGetV1FinderThreads.cs` |
 | `Filter` | `src/AffiliaterailCom/Models/Enums/Filter.cs` |
 | `Stage` | `src/AffiliaterailCom/Models/Enums/Stage.cs` |
 | `FinderThreadPage` | `src/AffiliaterailCom/Models/FinderThreadPage.cs` |

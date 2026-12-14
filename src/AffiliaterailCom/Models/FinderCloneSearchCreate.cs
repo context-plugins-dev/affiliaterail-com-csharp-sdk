@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 
 namespace AffiliaterailCom.Models;
@@ -43,8 +45,42 @@ public record FinderCloneSearchCreate
     /// </summary>
     [JsonPropertyName("country")]
     [StringLength(2, MinimumLength = 2)]
-    public required string Country { get; init; }
+    public required string Country
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FinderCloneSearchCreate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return BrandId.ValueEquals(other.BrandId)
+            && Seeds.ValueEquals(other.Seeds)
+            && ProspectIds.ValueEquals(other.ProspectIds)
+            && Profile.ValueEquals(other.Profile)
+            && Country.ValueEquals(other.Country)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(BrandId);
+        hash.AddValue(Seeds);
+        hash.AddValue(ProspectIds);
+        hash.AddValue(Profile);
+        hash.AddValue(Country);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

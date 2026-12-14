@@ -15,7 +15,11 @@ public record RefundResult
     /// </summary>
     [JsonPropertyName("sale_id")]
     [RegularExpression("^(sample_)?sale_")]
-    public required string SaleId { get; init; }
+    public required string SaleId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("voided_commissions")]
     public required int VoidedCommissions { get; init; }
@@ -31,7 +35,11 @@ public record RefundResult
     /// </summary>
     [JsonPropertyName("currency")]
     [StringLength(3, MinimumLength = 3)]
-    public required string Currency { get; init; }
+    public required string Currency
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC

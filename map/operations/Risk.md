@@ -19,7 +19,7 @@ Accessor: `client.Risk` · Source: `src/AffiliaterailCom/Api/Risk.cs` · 3 opera
 | Type | Source |
 | --- | --- |
 | `GetV1RiskFlagsRequest` | `src/AffiliaterailCom/Requests/Risk/GetV1RiskFlagsRequest.cs` |
-| `Status1AffiliaterailComRiskApi` | `src/AffiliaterailCom/Models/Enums/Status1AffiliaterailComRiskApi.cs` |
+| `StatusOpen` | `src/AffiliaterailCom/Models/Enums/StatusOpen.cs` |
 | `RiskFlagList` | `src/AffiliaterailCom/Models/RiskFlagList.cs` |
 | `GetV1RiskFlagsError` | `src/AffiliaterailCom/Errors/GetV1RiskFlagsError.cs` |
 | `Error` | `src/AffiliaterailCom/Models/Error.cs` |

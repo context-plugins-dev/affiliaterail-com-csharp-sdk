@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -16,14 +17,22 @@ public record FinderCampaignCreate
 
     [JsonPropertyName("name")]
     [StringLength(80, MinimumLength = 1)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// One of your connected inboxes, from <c>GET /settings</c>
     /// </summary>
     [JsonPropertyName("inbox_id")]
     [RegularExpression("^(sample_)?fin_")]
-    public required string InboxId { get; init; }
+    public required string InboxId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Who to email: a list. Leave out for everyone saved and not yet contacted.

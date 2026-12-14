@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
@@ -12,14 +13,22 @@ public record CommissionCreate
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>part_…</c>)
     /// </summary>
     [JsonPropertyName("partner_id")]
     [RegularExpression("^(sample_)?part_")]
-    public required string PartnerId { get; init; }
+    public required string PartnerId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Integer minor units (cents, pence). Never a float, never a string.
@@ -57,7 +66,11 @@ public record CommissionCreate
     /// </summary>
     [JsonPropertyName("reason")]
     [MinLength(1)]
-    public required string Reason { get; init; }
+    public required string Reason
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

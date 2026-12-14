@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
 
@@ -9,7 +10,11 @@ public record InboundSigning
     public string Object { get; } = "inbound_signing";
 
     [JsonPropertyName("key_id")]
-    public required string KeyId { get; init; }
+    public required string KeyId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("required")]
     public required bool Required { get; init; }

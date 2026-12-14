@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<HasEmail>))]
-public sealed record HasEmail : OpenStringEnum<HasEmail>
+public sealed class HasEmail : OpenStringEnum<HasEmail>
 {
     private HasEmail(string value) : base(value)
     {

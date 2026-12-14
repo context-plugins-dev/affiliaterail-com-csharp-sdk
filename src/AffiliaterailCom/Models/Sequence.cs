@@ -13,7 +13,11 @@ public record Sequence
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?seq_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "sequence";
@@ -23,16 +27,32 @@ public record Sequence
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("status")]
-    public required Status1AffiliaterailComMessagingApi Status { get; init; }
+    public required StatusSequence Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("trigger")]
-    public required TriggerAffiliaterailComMessagingApi Trigger { get; init; }
+    public required TriggerAffiliaterailComMessagingApi Trigger
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("trigger_days")]
     public required int? TriggerDays { get; init; }
@@ -41,7 +61,11 @@ public record Sequence
     public required int Steps { get; init; }
 
     [JsonPropertyName("counts")]
-    public required Counts Counts { get; init; }
+    public required Counts Counts
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC

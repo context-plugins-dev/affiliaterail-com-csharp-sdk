@@ -7,7 +7,7 @@ namespace AffiliaterailCom.Requests.RecruitAffiliatesAi;
 /// </summary>
 public sealed record GetV1FinderCreditsLedgerRequest
 {
-    public Kind1AffiliaterailComRecruitAffiliatesAiApi? Kind { get; init; }
+    public KindSearch? Kind { get; init; }
 
     /// <summary>
     /// 1 to 100, default 25

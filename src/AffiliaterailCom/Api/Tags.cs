@@ -30,7 +30,7 @@ public sealed class Tags
     /// Delete a tag
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Deleted"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV1TagsByIdError"/> when the server returns an error response.</exception>
@@ -57,7 +57,7 @@ public sealed class Tags
     /// List tags
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TagList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1TagsError"/> when the server returns an error response.</exception>
@@ -94,7 +94,7 @@ public sealed class Tags
     /// Retrieve a tag
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Tag"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1TagsByIdError"/> when the server returns an error response.</exception>
@@ -121,7 +121,7 @@ public sealed class Tags
     /// Create a tag
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Tag"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1TagsError"/> when the server returns an error response.</exception>
@@ -148,7 +148,7 @@ public sealed class Tags
     /// Update a tag
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Tag"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1TagsByIdError"/> when the server returns an error response.</exception>

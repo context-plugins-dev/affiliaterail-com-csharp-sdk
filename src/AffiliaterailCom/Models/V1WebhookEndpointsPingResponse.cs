@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AffiliaterailCom.Core.Models;
 
@@ -9,10 +10,18 @@ public record V1WebhookEndpointsPingResponse
     public string Object { get; } = "webhook_ping";
 
     [JsonPropertyName("delivery_id")]
-    public required string DeliveryId { get; init; }
+    public required string DeliveryId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("outcome")]
-    public required string Outcome { get; init; }
+    public required string Outcome
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("response_status")]
     public required int? ResponseStatus { get; init; }

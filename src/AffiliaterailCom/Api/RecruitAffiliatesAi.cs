@@ -31,7 +31,7 @@ public sealed class RecruitAffiliatesAi
     /// List activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderActivityPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderActivityError"/> when the server returns an error response.</exception>
@@ -69,7 +69,7 @@ public sealed class RecruitAffiliatesAi
     /// List brands
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderBrandPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderBrandsError"/> when the server returns an error response.</exception>
@@ -99,7 +99,7 @@ public sealed class RecruitAffiliatesAi
     /// Retrieve a brand
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderBrandDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderBrandsByIdError"/> when the server returns an error response.</exception>
@@ -129,7 +129,7 @@ public sealed class RecruitAffiliatesAi
     /// List campaigns
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderCampaignPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderCampaignsError"/> when the server returns an error response.</exception>
@@ -163,7 +163,7 @@ public sealed class RecruitAffiliatesAi
     /// Retrieve a campaign
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderCampaignDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderCampaignsByIdError"/> when the server returns an error response.</exception>
@@ -192,7 +192,7 @@ public sealed class RecruitAffiliatesAi
     /// <summary>
     /// Retrieve credit balances
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderCredits"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderCreditsError"/> when the server returns an error response.</exception>
@@ -221,7 +221,7 @@ public sealed class RecruitAffiliatesAi
     /// List credit ledger entries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderCreditEntryPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderCreditsLedgerError"/> when the server returns an error response.</exception>
@@ -251,7 +251,7 @@ public sealed class RecruitAffiliatesAi
     /// List deals
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderDealPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderDealsError"/> when the server returns an error response.</exception>
@@ -285,7 +285,7 @@ public sealed class RecruitAffiliatesAi
     /// Retrieve a deal
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderDealDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderDealsByIdError"/> when the server returns an error response.</exception>
@@ -315,7 +315,7 @@ public sealed class RecruitAffiliatesAi
     /// List exclusions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderExclusionPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderExclusionsError"/> when the server returns an error response.</exception>
@@ -349,7 +349,7 @@ public sealed class RecruitAffiliatesAi
     /// List lanes
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderLanePage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderLanesError"/> when the server returns an error response.</exception>
@@ -384,7 +384,7 @@ public sealed class RecruitAffiliatesAi
     /// List lists
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderListPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderListsError"/> when the server returns an error response.</exception>
@@ -418,7 +418,7 @@ public sealed class RecruitAffiliatesAi
     /// List notifications
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderNotificationPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderNotificationsError"/> when the server returns an error response.</exception>
@@ -452,7 +452,7 @@ public sealed class RecruitAffiliatesAi
     /// Retrieve the pipeline
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderPipeline"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderPipelineError"/> when the server returns an error response.</exception>
@@ -489,7 +489,7 @@ public sealed class RecruitAffiliatesAi
     /// List prospects
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderProspectPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderProspectsError"/> when the server returns an error response.</exception>
@@ -535,7 +535,7 @@ public sealed class RecruitAffiliatesAi
     /// Retrieve a prospect
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderProspectDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderProspectsByIdError"/> when the server returns an error response.</exception>
@@ -565,7 +565,7 @@ public sealed class RecruitAffiliatesAi
     /// List a prospect's activity
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderActivityPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderProspectsByIdActivityError"/> when the server returns an error response.</exception>
@@ -600,7 +600,7 @@ public sealed class RecruitAffiliatesAi
     /// List a prospect's notes
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderNotePage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderProspectsByIdNotesError"/> when the server returns an error response.</exception>
@@ -630,7 +630,7 @@ public sealed class RecruitAffiliatesAi
     /// List this key's requests
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderRequestPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderRequestsError"/> when the server returns an error response.</exception>
@@ -660,7 +660,7 @@ public sealed class RecruitAffiliatesAi
     /// List saved prospects
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderSavedProspectPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderSavedError"/> when the server returns an error response.</exception>
@@ -706,7 +706,7 @@ public sealed class RecruitAffiliatesAi
     /// List searches
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderSearchPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderSearchesError"/> when the server returns an error response.</exception>
@@ -740,7 +740,7 @@ public sealed class RecruitAffiliatesAi
     /// Retrieve a search
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderSearch"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderSearchesByIdError"/> when the server returns an error response.</exception>
@@ -770,7 +770,7 @@ public sealed class RecruitAffiliatesAi
     /// List segments
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderSegmentPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderSegmentsError"/> when the server returns an error response.</exception>
@@ -804,7 +804,7 @@ public sealed class RecruitAffiliatesAi
     /// List a segment's members
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderProspectPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderSegmentsByIdMembersError"/> when the server returns an error response.</exception>
@@ -833,7 +833,7 @@ public sealed class RecruitAffiliatesAi
     /// <summary>
     /// Retrieve settings
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderSettings"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderSettingsError"/> when the server returns an error response.</exception>
@@ -862,7 +862,7 @@ public sealed class RecruitAffiliatesAi
     /// List your team
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderTeamMemberPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderTeamError"/> when the server returns an error response.</exception>
@@ -892,7 +892,7 @@ public sealed class RecruitAffiliatesAi
     /// List threads
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderThreadPage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderThreadsError"/> when the server returns an error response.</exception>
@@ -931,7 +931,7 @@ public sealed class RecruitAffiliatesAi
     /// Retrieve a thread
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderThreadDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1FinderThreadsByIdError"/> when the server returns an error response.</exception>
@@ -961,7 +961,7 @@ public sealed class RecruitAffiliatesAi
     /// Ask in plain words
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderAsk"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderAskError"/> when the server returns an error response.</exception>
@@ -1000,7 +1000,7 @@ public sealed class RecruitAffiliatesAi
     /// Update a brand
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderBrand"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderBrandsByIdError"/> when the server returns an error response.</exception>
@@ -1030,7 +1030,7 @@ public sealed class RecruitAffiliatesAi
     /// Create a draft campaign
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderCampaignDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderCampaignsError"/> when the server returns an error response.</exception>
@@ -1060,7 +1060,7 @@ public sealed class RecruitAffiliatesAi
     /// Pause a campaign
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderCampaignDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderCampaignsByIdPauseError"/> when the server returns an error response.</exception>
@@ -1090,7 +1090,7 @@ public sealed class RecruitAffiliatesAi
     /// Resume a campaign
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderCampaignDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderCampaignsByIdResumeError"/> when the server returns an error response.</exception>
@@ -1120,7 +1120,7 @@ public sealed class RecruitAffiliatesAi
     /// Stop a campaign
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderCampaignDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderCampaignsByIdStopError"/> when the server returns an error response.</exception>
@@ -1150,7 +1150,7 @@ public sealed class RecruitAffiliatesAi
     /// Create a deal
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderDealDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderDealsError"/> when the server returns an error response.</exception>
@@ -1180,7 +1180,7 @@ public sealed class RecruitAffiliatesAi
     /// Update a deal
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderDealDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderDealsByIdError"/> when the server returns an error response.</exception>
@@ -1210,7 +1210,7 @@ public sealed class RecruitAffiliatesAi
     /// Add exclusions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderExclusionResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderExclusionsError"/> when the server returns an error response.</exception>
@@ -1240,7 +1240,7 @@ public sealed class RecruitAffiliatesAi
     /// Create a list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderListsError"/> when the server returns an error response.</exception>
@@ -1270,7 +1270,7 @@ public sealed class RecruitAffiliatesAi
     /// Add or remove list members
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderListMembersResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderListsByIdMembersError"/> when the server returns an error response.</exception>
@@ -1300,7 +1300,7 @@ public sealed class RecruitAffiliatesAi
     /// Move a prospect into a lane
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderLaneResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderPipelineByDiscoveryIdLaneError"/> when the server returns an error response.</exception>
@@ -1330,7 +1330,7 @@ public sealed class RecruitAffiliatesAi
     /// Move a prospect to a stage
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderStageResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderPipelineByDiscoveryIdStageError"/> when the server returns an error response.</exception>
@@ -1360,7 +1360,7 @@ public sealed class RecruitAffiliatesAi
     /// Update a prospect
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderProspectDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderProspectsByIdError"/> when the server returns an error response.</exception>
@@ -1390,7 +1390,7 @@ public sealed class RecruitAffiliatesAi
     /// Add a note
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderNote"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderProspectsByIdNotesError"/> when the server returns an error response.</exception>
@@ -1423,7 +1423,7 @@ public sealed class RecruitAffiliatesAi
     /// Reveal a prospect's email
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderRevealResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderProspectsByIdRevealEmailError"/> when the server returns an error response.</exception>
@@ -1459,7 +1459,7 @@ public sealed class RecruitAffiliatesAi
     /// Hide prospects
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderHideResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderProspectsHideError"/> when the server returns an error response.</exception>
@@ -1489,7 +1489,7 @@ public sealed class RecruitAffiliatesAi
     /// Restore hidden prospects
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderRestoreResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderProspectsRestoreError"/> when the server returns an error response.</exception>
@@ -1516,7 +1516,7 @@ public sealed class RecruitAffiliatesAi
     /// Save prospects
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderSaveResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderProspectsSaveError"/> when the server returns an error response.</exception>
@@ -1546,7 +1546,7 @@ public sealed class RecruitAffiliatesAi
     /// Start a search
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderSearch"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderSearchesError"/> when the server returns an error response.</exception>
@@ -1582,7 +1582,7 @@ public sealed class RecruitAffiliatesAi
     /// Start a clone search
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderSearch"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderSearchesCloneError"/> when the server returns an error response.</exception>
@@ -1624,7 +1624,7 @@ public sealed class RecruitAffiliatesAi
     /// Read creators into a clone profile
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FinderCloneProfile"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1FinderSearchesCloneProfileError"/> when the server returns an error response.</exception>

@@ -13,7 +13,11 @@ public record FinderDeal
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?fdl_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "finder_deal";
@@ -23,23 +27,39 @@ public record FinderDeal
     /// </summary>
     [JsonPropertyName("brand_id")]
     [RegularExpression("^(sample_)?fbr_")]
-    public required string BrandId { get; init; }
+    public required string BrandId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>fdi_…</c>)
     /// </summary>
     [JsonPropertyName("prospect_id")]
     [RegularExpression("^(sample_)?fdi_")]
-    public required string ProspectId { get; init; }
+    public required string ProspectId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("prospect_name")]
-    public required string ProspectName { get; init; }
+    public required string ProspectName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// <c>saved</c> terms can change. <c>agreed</c> and <c>activated</c> are frozen.
     /// </summary>
     [JsonPropertyName("status")]
-    public required StatusAffiliaterailComRecruitAffiliatesAiApi Status { get; init; }
+    public required StatusAffiliaterailComRecruitAffiliatesAiApi Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Goes up by one each time new terms are offered

@@ -61,7 +61,7 @@ Accessor: `client.Commissions` · Source: `src/AffiliaterailCom/Api/Commissions.
 | `GetV1CommissionsMaturingRequest` | `src/AffiliaterailCom/Requests/Commissions/GetV1CommissionsMaturingRequest.cs` |
 | `Expand` | `src/AffiliaterailCom/Models/AnyOf/Expand.cs` |
 | `Include` | `src/AffiliaterailCom/Models/AnyOf/Include.cs` |
-| `Status2` | `src/AffiliaterailCom/Models/Enums/Status2.cs` |
+| `StatusGetV1CommissionsMaturing` | `src/AffiliaterailCom/Models/Enums/StatusGetV1CommissionsMaturing.cs` |
 | `MaturingCommissionList` | `src/AffiliaterailCom/Models/MaturingCommissionList.cs` |
 | `GetV1CommissionsMaturingError` | `src/AffiliaterailCom/Errors/GetV1CommissionsMaturingError.cs` |
 | `Error` | `src/AffiliaterailCom/Models/Error.cs` |

@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// <c>saved</c> terms can change. <c>agreed</c> and <c>activated</c> are frozen.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<StatusAffiliaterailComRecruitAffiliatesAiApi>))]
-public sealed record StatusAffiliaterailComRecruitAffiliatesAiApi : OpenStringEnum<StatusAffiliaterailComRecruitAffiliatesAiApi>
+public sealed class StatusAffiliaterailComRecruitAffiliatesAiApi : OpenStringEnum<StatusAffiliaterailComRecruitAffiliatesAiApi>
 {
     private StatusAffiliaterailComRecruitAffiliatesAiApi(string value) : base(value)
     {

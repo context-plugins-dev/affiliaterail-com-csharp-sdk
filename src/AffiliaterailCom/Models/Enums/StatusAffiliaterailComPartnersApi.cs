@@ -8,7 +8,7 @@ namespace AffiliaterailCom.Models.Enums;
 /// Suspend or reinstate. Approval of a pending partner goes through applications.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<StatusAffiliaterailComPartnersApi>))]
-public sealed record StatusAffiliaterailComPartnersApi : OpenStringEnum<StatusAffiliaterailComPartnersApi>
+public sealed class StatusAffiliaterailComPartnersApi : OpenStringEnum<StatusAffiliaterailComPartnersApi>
 {
     private StatusAffiliaterailComPartnersApi(string value) : base(value)
     {

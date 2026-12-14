@@ -17,11 +17,19 @@ public record MagicLink
     /// </summary>
     [JsonPropertyName("partner_id")]
     [RegularExpression("^(sample_)?part_")]
-    public required string PartnerId { get; init; }
+    public required string PartnerId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("url")]
     [Format(FormatKind.Uri)]
-    public required string Url { get; init; }
+    public required string Url
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC

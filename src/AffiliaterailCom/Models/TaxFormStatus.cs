@@ -13,7 +13,11 @@ public record TaxFormStatus
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?tax_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "tax_form_status";
@@ -23,13 +27,25 @@ public record TaxFormStatus
     /// </summary>
     [JsonPropertyName("partner_id")]
     [RegularExpression("^(sample_)?part_")]
-    public required string PartnerId { get; init; }
+    public required string PartnerId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
-    public required TypeAffiliaterailComTaxFormsApi Type { get; init; }
+    public required TypeAffiliaterailComTaxFormsApi Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("status")]
-    public required StatusAffiliaterailComTaxFormsApi Status { get; init; }
+    public required StatusAffiliaterailComTaxFormsApi Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("entity_type")]
     public required string? EntityType { get; init; }

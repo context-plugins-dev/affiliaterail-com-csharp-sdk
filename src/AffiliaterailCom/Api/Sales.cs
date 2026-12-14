@@ -30,7 +30,7 @@ public sealed class Sales
     /// List sales
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SaleList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1SalesError"/> when the server returns an error response.</exception>
@@ -69,7 +69,7 @@ public sealed class Sales
     /// Retrieve a sale
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Sale"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1SalesByIdError"/> when the server returns an error response.</exception>
@@ -96,7 +96,7 @@ public sealed class Sales
     /// Record a sale
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SaleWithOutcome"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1SalesError"/> when the server returns an error response.</exception>
@@ -126,7 +126,7 @@ public sealed class Sales
     /// Refund a sale
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RefundResult"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1SalesByIdRefundError"/> when the server returns an error response.</exception>

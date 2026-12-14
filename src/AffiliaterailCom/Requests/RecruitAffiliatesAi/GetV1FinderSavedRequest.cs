@@ -17,7 +17,7 @@ public sealed record GetV1FinderSavedRequest
     /// <summary>
     /// Default <c>saved</c>
     /// </summary>
-    public View1? View { get; init; }
+    public ViewGetV1FinderSaved? View { get; init; }
 
     public Channel? Channel { get; init; }
 

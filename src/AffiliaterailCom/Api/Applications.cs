@@ -30,7 +30,7 @@ public sealed class Applications
     /// List applications
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApplicationList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1ApplicationsError"/> when the server returns an error response.</exception>
@@ -69,7 +69,7 @@ public sealed class Applications
     /// Retrieve an application
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Application"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV1ApplicationsByIdError"/> when the server returns an error response.</exception>
@@ -96,7 +96,7 @@ public sealed class Applications
     /// Approve an application
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Application"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1ApplicationsByIdApproveError"/> when the server returns an error response.</exception>
@@ -126,7 +126,7 @@ public sealed class Applications
     /// Reject an application
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Application"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV1ApplicationsByIdRejectError"/> when the server returns an error response.</exception>

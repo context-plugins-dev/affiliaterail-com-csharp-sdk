@@ -5,7 +5,7 @@ using AffiliaterailCom.Core.Enum;
 namespace AffiliaterailCom.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Interval>))]
-public sealed record Interval : OpenStringEnum<Interval>
+public sealed class Interval : OpenStringEnum<Interval>
 {
     private Interval(string value) : base(value)
     {

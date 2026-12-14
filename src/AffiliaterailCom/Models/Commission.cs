@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using AffiliaterailCom.Core.Extensions;
 using AffiliaterailCom.Core.Models;
 using AffiliaterailCom.Models.Enums;
 
@@ -14,7 +16,11 @@ public record Commission
     /// </summary>
     [JsonPropertyName("id")]
     [RegularExpression("^(sample_)?com_")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("object")]
     public string Object { get; } = "commission";
@@ -24,14 +30,22 @@ public record Commission
     /// </summary>
     [JsonPropertyName("program_id")]
     [RegularExpression("^(sample_)?prg_")]
-    public required string ProgramId { get; init; }
+    public required string ProgramId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>part_…</c>)
     /// </summary>
     [JsonPropertyName("partner_id")]
     [RegularExpression("^(sample_)?part_")]
-    public required string PartnerId { get; init; }
+    public required string PartnerId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Prefixed id (<c>sale_…</c>)
@@ -62,7 +76,11 @@ public record Commission
     public required string? RuleBranchId { get; init; }
 
     [JsonPropertyName("kind")]
-    public required Kind Kind { get; init; }
+    public required Kind Kind
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Integer minor units (cents, pence). Never a float, never a string.
@@ -81,10 +99,18 @@ public record Commission
     /// </summary>
     [JsonPropertyName("currency")]
     [StringLength(3, MinimumLength = 3)]
-    public required string Currency { get; init; }
+    public required string Currency
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("status")]
-    public required StatusAffiliaterailComCommissionsApi Status { get; init; }
+    public required StatusAffiliaterailComCommissionsApi Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO-8601, UTC
@@ -118,7 +144,11 @@ public record Commission
     /// Your own key/value data, stored as given
     /// </summary>
     [JsonPropertyName("metadata")]
-    public required IReadOnlyDictionary<string, object>? Metadata { get; init; }
+    public required IReadOnlyDictionary<string, JsonElement>? Metadata
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// ISO-8601, UTC
@@ -134,4 +164,66 @@ public record Commission
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Commission? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Object.ValueEquals(other.Object)
+            && ProgramId.ValueEquals(other.ProgramId)
+            && PartnerId.ValueEquals(other.PartnerId)
+            && SaleId.ValueEquals(other.SaleId)
+            && CustomerId.ValueEquals(other.CustomerId)
+            && RuleId.ValueEquals(other.RuleId)
+            && RuleBranchId.ValueEquals(other.RuleBranchId)
+            && Kind.ValueEquals(other.Kind)
+            && AmountMinor.ValueEquals(other.AmountMinor)
+            && RevenueMinor.ValueEquals(other.RevenueMinor)
+            && Currency.ValueEquals(other.Currency)
+            && Status.ValueEquals(other.Status)
+            && MatureAt.ValueEquals(other.MatureAt)
+            && ApprovedAt.ValueEquals(other.ApprovedAt)
+            && VoidedAt.ValueEquals(other.VoidedAt)
+            && VoidReason.ValueEquals(other.VoidReason)
+            && PayoutId.ValueEquals(other.PayoutId)
+            && Metadata.ValueEquals(other.Metadata)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Object);
+        hash.AddValue(ProgramId);
+        hash.AddValue(PartnerId);
+        hash.AddValue(SaleId);
+        hash.AddValue(CustomerId);
+        hash.AddValue(RuleId);
+        hash.AddValue(RuleBranchId);
+        hash.AddValue(Kind);
+        hash.AddValue(AmountMinor);
+        hash.AddValue(RevenueMinor);
+        hash.AddValue(Currency);
+        hash.AddValue(Status);
+        hash.AddValue(MatureAt);
+        hash.AddValue(ApprovedAt);
+        hash.AddValue(VoidedAt);
+        hash.AddValue(VoidReason);
+        hash.AddValue(PayoutId);
+        hash.AddValue(Metadata);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }
